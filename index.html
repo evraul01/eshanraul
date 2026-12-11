@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Eshan Raul is an astronomy PhD candidate at UW-Madison studying exoplanet atmospheres, orbital dynamics, and planet formation.">
+  <meta name="description" content="Eshan Raul is an astronomy PhD candidate at UW-Madison studying exoplanet atmospheres, orbital dynamics, planet formation, and fusion-drive technosignatures.">
   <meta name="theme-color" content="#050711">
   <title>Eshan Raul | Exoplanet Researcher</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
@@ -34,31 +34,61 @@
           <a class="button button-primary" href="research.html">Explore research <span>↗</span></a>
           <a class="text-link" href="assets/Eshan_Raul_Curriculum_Vitae.pdf" target="_blank">Download CV <span>↗</span></a>
         </div>
+        <div class="hero-metrics" aria-label="Academic highlights">
+          <a class="hero-metric" href="https://ui.adsabs.harvard.edu/search/q=author:%22Raul%2C%20Eshan%22&sort=date%20desc%2C%20bibcode%20desc" target="_blank" rel="noreferrer"><strong>08</strong><span>Refereed publications</span><small>NASA ADS</small></a>
+          <a class="hero-metric" href="https://scholarlist.org/researcher/0009-0002-2380-6683" target="_blank" rel="noreferrer"><strong>519</strong><span>Citations</span><small>OpenAlex · Dec 2026</small></a>
+          <a class="hero-metric" href="outreach.html#talks"><strong>09</strong><span>Conference talks</span><small>CV</small></a>
+        </div>
       </div>
 
-      <div class="system-shell reveal" aria-label="Stylized planetary system">
-        <div class="stellar-system" aria-hidden="true">
-          <div class="orbit-track outer"><span class="world"></span></div>
-          <div class="orbit-track middle"><span class="world"></span></div>
-          <div class="orbit-track inner"><span class="world"></span></div>
-          <div class="central-star"></div>
-          <div class="system-axis">Atmospheres · Orbits · Origins</div>
+      <div class="system-shell reveal" aria-label="Interactive planetary system linking to four research areas">
+        <div class="stellar-system">
+          <div class="orbit-track outer"><a class="world-link atmosphere-world" href="research-atmospheres.html" aria-label="Explore exoplanet atmospheres"><span class="world" aria-hidden="true"></span></a></div>
+          <div class="orbit-track middle"><a class="world-link technosignature-world" href="research-technosignatures.html" aria-label="Explore technosignatures"><span class="world" aria-hidden="true"></span></a></div>
+          <div class="orbit-track inner"><a class="world-link dynamics-world" href="research-dynamics.html" aria-label="Explore exoplanet dynamics"><span class="world" aria-hidden="true"></span></a></div>
+          <a class="central-star" href="research-disks.html" aria-label="Explore protoplanetary disk chemistry">
+            <svg class="star-visual" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <radialGradient id="star-core" cx="42%" cy="38%" r="62%"><stop offset="0" stop-color="#ecfeff"/><stop offset=".2" stop-color="#9ff6fb"/><stop offset=".55" stop-color="#28c9dc"/><stop offset=".82" stop-color="#0c8da7"/><stop offset="1" stop-color="#075268"/></radialGradient>
+                <filter id="star-surface" x="-30%" y="-30%" width="160%" height="160%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".052" numOctaves="4" seed="11" result="noise"><animate attributeName="baseFrequency" values=".052;.065;.047;.052" dur="3.6s" repeatCount="indefinite"/></feTurbulence>
+                  <feColorMatrix in="noise" type="luminanceToAlpha" result="noise-alpha"/>
+                  <feComponentTransfer in="noise-alpha" result="contrast"><feFuncA type="gamma" amplitude="1.7" exponent=".72" offset="-.28"/></feComponentTransfer>
+                  <feFlood flood-color="#d7fdff" result="cyan"/>
+                  <feComposite in="cyan" in2="contrast" operator="in" result="texture"/>
+                  <feComposite in="texture" in2="SourceGraphic" operator="in" result="clipped"/>
+                  <feBlend in="SourceGraphic" in2="clipped" mode="screen"/>
+                </filter>
+                <filter id="star-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g class="star-flares" fill="none" stroke="#bdfaff" stroke-linecap="square"><path d="M60 15v-7M60 112v-7M15 60H8M112 60h-7"/><path d="M29 24l-5-5M96 96l-5-5M24 91l-5 5M96 24l-5 5"/></g>
+              <circle class="star-disc" cx="60" cy="60" r="39" fill="url(#star-core)" filter="url(#star-surface)"/>
+              <circle class="star-rim" cx="60" cy="60" r="40" fill="none" stroke="#c8fbff" stroke-width="2.5" filter="url(#star-glow)"/>
+              <circle class="star-granule" cx="46" cy="43" r="4"/><circle class="star-granule delay-one" cx="72" cy="50" r="3"/><circle class="star-granule delay-two" cx="56" cy="75" r="5"/>
+            </svg>
+          </a>
+          <div class="system-axis">Select a world · Atmospheres · Dynamics · Origins · Technosignatures</div>
         </div>
       </div>
       <div class="scroll-cue" aria-hidden="true">Scroll to explore</div>
     </section>
 
-    <section class="metric-strip" aria-label="Academic highlights">
-      <div class="signal">Research-o-meter<span class="signal-loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="is-current"></i><i class="is-queued"></i></span></div>
-      <a class="metric" href="https://ui.adsabs.harvard.edu/search/q=author:%22Raul%2C%20Eshan%22&sort=date%20desc%2C%20bibcode%20desc" target="_blank" rel="noreferrer">
-        <strong>07</strong><span>Refereed publications</span><small>NASA ADS</small>
-      </a>
-      <a class="metric" href="https://ui.adsabs.harvard.edu/search/q=author:%22Raul%2C%20Eshan%22&sort=date%20desc%2C%20bibcode%20desc" target="_blank" rel="noreferrer">
-        <strong>446</strong><span>Citations</span><small>NASA ADS</small>
-      </a>
-      <a class="metric" href="outreach.html#talks">
-        <strong>09</strong><span>Conference talks</span><small>Selected CV</small>
-      </a>
+    <section class="progress-meter" aria-labelledby="progress-title">
+      <div class="progress-heading"><p class="eyebrow"><span>Progress-o-meter</span></p><h2 id="progress-title">A very long-term plan.</h2><p>Some milestones are complete. The rest are intentionally optimistic.</p></div>
+      <div class="progress-scroll" tabindex="0" aria-label="Scrollable career progress timeline">
+        <ol class="progress-track">
+          <li class="is-done"><span class="progress-dot"></span><strong>Born</strong></li>
+          <li class="is-done"><span class="progress-dot"></span><strong>High school</strong></li>
+          <li class="is-done"><span class="progress-dot"></span><strong>B.S.</strong><small>2024</small></li>
+          <li class="is-done"><span class="progress-dot"></span><strong>M.S.</strong><small>2026</small></li>
+          <li class="is-current"><span class="progress-dot"></span><strong>Pass prelims</strong><small>In progress</small></li>
+          <li><span class="progress-dot"></span><strong>Ph.D.</strong></li>
+          <li><span class="progress-dot"></span><strong>Postdoc fellowship</strong></li>
+          <li><span class="progress-dot"></span><strong>Professor</strong></li>
+          <li><span class="progress-dot"></span><strong>Tenure</strong></li>
+          <li><span class="progress-dot"></span><strong>Find aliens</strong></li>
+        </ol>
+      </div>
     </section>
 
     <section class="page-section tint" id="current-work">
@@ -66,7 +96,7 @@
         <div class="section-heading reveal">
           <p class="eyebrow"><span>02</span> Current research</p>
           <h2 class="section-title">Research areas</h2>
-          <p class="body-copy">My research moves from the chemistry of planet-forming disks to the architecture and atmospheres of mature exoplanet systems, with the long-term goal of identifying worlds that could harbor life.</p>
+          <p class="body-copy">My research follows planetary systems from the chemistry of their birth environments through their orbital architectures and atmospheres—and now asks how technology moving through those systems might reveal itself.</p>
         </div>
 
         <div class="topic-grid">
@@ -79,7 +109,7 @@
           </article>
           <article class="topic-card reveal">
             <div class="card-index">02 / Dynamics</div>
-            <div class="science-mark dynamics" aria-hidden="true"><span class="dynamics-orbit"></span><span class="dynamics-equator"></span><span class="dynamics-angle"></span><span class="dynamics-planet"></span><span class="dynamics-star"></span></div>
+            <div class="science-mark dynamics" aria-hidden="true"><svg class="dynamics-diagram" viewBox="0 0 180 130"><ellipse class="diagram-orbit" cx="90" cy="68" rx="67" ry="28" transform="rotate(-18 90 68)"/><line class="diagram-equator" x1="55" y1="68" x2="125" y2="68"/><line class="diagram-spin" x1="90" y1="29" x2="90" y2="107"/><line class="diagram-normal" x1="76" y1="31" x2="104" y2="105"/><path class="diagram-angle" d="M90 39 A29 29 0 0 0 81 41"/><text class="diagram-lambda" x="70" y="35">λ</text><circle class="diagram-star" cx="90" cy="68" r="12"/><circle class="diagram-planet" cx="148" cy="48" r="6"/></svg></div>
             <h2>Exoplanet dynamics</h2>
             <p>Reconstructing how planetary systems acquired their present-day orbits, including measurements of spin-orbit alignment.</p>
             <a class="text-link" href="research-dynamics.html">Enter project <span>↗</span></a>
@@ -90,6 +120,13 @@
             <h2>Protoplanetary disk chemistry</h2>
             <p>Tracing water, carbon, and organic molecules in the inner regions of disks where terrestrial planets assemble.</p>
             <a class="text-link" href="research-disks.html">Enter project <span>↗</span></a>
+          </article>
+          <article class="topic-card reveal">
+            <div class="card-index">04 / Technosignatures</div>
+            <div class="science-mark technosignature" aria-hidden="true"><svg viewBox="0 0 180 130"><circle class="tech-star" cx="30" cy="67" r="11"/><circle class="tech-planet" cx="143" cy="67" r="8"/><path class="tech-flight-path" d="M48 74 Q88 35 130 62"/><path class="tech-exhaust" d="M91 48l-18 6 14 5"/><path class="tech-craft" d="M105 42l12 8-13 6z"/><path class="tech-radio" d="M147 53q12 6 0 12M152 47q20 11 0 23"/></svg></div>
+            <h2>Fusion-drive technosignatures</h2>
+            <p>Modeling whether energetic spacecraft propulsion could leave an observable signature while moving through another planetary system.</p>
+            <a class="text-link" href="research-technosignatures.html">Enter project <span>↗</span></a>
           </article>
         </div>
       </div>

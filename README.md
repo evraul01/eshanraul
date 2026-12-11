@@ -5,15 +5,18 @@ A responsive, multi-page astronomy portfolio built for GitHub Pages with plain H
 ## Pages
 
 - `index.html` — Home and current highlights
-- `about.html` — Background, education, and values
+- `about.html` — Background, life path, and other interests
 - `research.html` — Research overview and publications
 - `research-atmospheres.html` — Exoplanet atmospheres and retrievals
 - `research-dynamics.html` — Exoplanet dynamics
 - `research-disks.html` — Protoplanetary disk chemistry
+- `research-technosignatures.html` — Fusion-drive technosignature modeling
 - `outreach.html` — Communication, public engagement, teaching, talks, and advocacy
 - `contact.html` — Contact routes and profile links
 
 The research pages share a plain-language/scientific explanation switch. The selected mode is remembered in the visitor's browser.
+
+Historical visual comparisons live under `archive/`. They are intentionally absent from the public navigation and include `noindex` metadata. Open `archive/index.html` directly to compare them.
 
 ## Content updates
 
