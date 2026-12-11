@@ -1,0 +1,10 @@
+.v0 .outer .planet{width:12px;height:12px;background:var(--light);box-shadow:0 0 20px rgba(20,177,201,.9)}
+.v0 .middle{animation-direction:reverse}.v0 .middle .planet{width:9px;height:9px;background:var(--violet);box-shadow:0 0 20px rgba(142,134,255,.78)}
+.v0 .inner .planet{width:7px;height:7px;background:var(--orange);box-shadow:0 0 16px rgba(255,173,122,.8)}
+.v0 .star{inset:45%;background:radial-gradient(circle at 35% 30%,#fff 0,#e5fbff 12%,#75dcea 32%,#126678 68%,#07131c 100%);box-shadow:0 0 34px rgba(20,177,201,.45),0 0 110px rgba(20,177,201,.16)}
+.v0 .atmos span{width:70px;height:70px;background:radial-gradient(circle at 35% 30%,#9feaf4 0,#236c80 38%,#07121c 72%);box-shadow:0 0 0 8px rgba(20,177,201,.1),0 0 0 15px rgba(20,177,201,.045),0 0 35px rgba(20,177,201,.3)}
+.v0 .atmos:before{display:none}.v0 .atmos:after{width:150px}
+.v0 .dyn .sun{width:24px;height:24px;background:radial-gradient(circle at 35% 30%,#fff,#14b1c9 38%,#09222c 75%);box-shadow:0 0 25px rgba(20,177,201,.5)}
+.v0 .dyn .world-dot{width:12px;height:12px;background:var(--orange);box-shadow:0 0 18px var(--orange);transform:translate(52px,-22px)}
+.v0 .disk span{width:125px;height:125px;background:repeating-radial-gradient(ellipse,rgba(142,134,255,.7) 0 2px,transparent 4px 12px);filter:none;box-shadow:0 0 30px rgba(142,134,255,.18)}
+.v0 .disk:after{width:9px;height:9px;background:#fff;box-shadow:0 0 18px 6px var(--violet)}
