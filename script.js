@@ -1,9 +1,9 @@
 const page=document.body.dataset.page||"home",headerMount=document.querySelector("[data-site-header]"),footerMount=document.querySelector("[data-site-footer]");
 const navGroups=[
 ["home","Home",[["index.html","Overview"],["index.html#current-work","Current work"],["index.html#highlights","Highlights"]]],
-["about","About Me",[["about.html","Overview"],["about.html#story","Background"],["about.html#education","Life path"],["about.html#interests","Other interests"],["assets/Eshan_Raul_Curriculum_Vitae.pdf","Curriculum vitae","external"]]],
 ["research","Research",[["research.html","Overview"],["research.html#publications","Publications"],["research-atmospheres.html","Atmospheres & retrievals"],["research-technosignatures.html","Technosignatures"],["research-dynamics.html","Exoplanet dynamics"],["research-disks.html","Disk chemistry"]]],
 ["outreach","Outreach",[["outreach.html","Overview"],["outreach.html#communication","In the Media"],["outreach.html#public-engagement","Public engagement"],["outreach.html#talks","Contributed talks"],["outreach.html#teaching","Teaching & mentorship"],["outreach.html#advocacy","Advocacy & service"]]],
+["about","About Me",[["about.html","Overview"],["about.html#story","Background"],["about.html#education","Life path"],["about.html#interests","Other interests"],["assets/Eshan_Raul_Curriculum_Vitae.pdf","Curriculum vitae","external"]]],
 ["contact","Contact",[["contact.html","Overview"],["contact.html#collaborate","Research"],["contact.html#speaking","Speaking & media"],["mailto:eraul@wisc.edu","Email Eshan"]]]
 ];
 const groups=navGroups.map(g=>'<div class="nav-group '+(g[0]===page?"is-current":"")+'"><button class="nav-trigger" type="button" aria-expanded="false">'+g[1]+'<span aria-hidden="true">⌄</span></button><div class="dropdown-menu">'+g[2].map(i=>'<a href="'+i[0]+'"'+(i[2]?' target="_blank"':'')+'>'+i[1]+'</a>').join("")+'</div></div>').join("");
