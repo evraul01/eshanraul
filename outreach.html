@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Science communication, public astronomy, teaching, advocacy, and service by Eshan Raul.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#050711"><title>Outreach | Eshan Raul</title>
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/outreach.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
@@ -36,7 +37,7 @@
     </div>
     <div class="button-row reveal"><a class="button button-secondary" href="assets/Eshan_Raul_Curriculum_Vitae.pdf" target="_blank">See all presentations <span>↗</span></a></div>
     <div class="subsection-divider reveal"><span>Testimonials!</span></div>
-    <div class="testimonial-grid reveal"><blockquote class="testimonial-placeholder"><p>Outreach testimonial</p><cite>Quote and attribution space</cite></blockquote><blockquote class="testimonial-placeholder"><p>Event partner testimonial</p><cite>Quote and attribution space</cite></blockquote></div>
+    <div class="testimonial-grid one-up reveal"><blockquote class="testimonial-placeholder"><p>Outreach testimonial</p><cite>Quote and attribution space</cite></blockquote></div>
   </div></section>
 
   <section class="page-section" id="talks"><div class="section-inner">
@@ -59,7 +60,16 @@
     <!-- Suggested images: classroom instruction, telescope training, or student activities. -->
     <div class="section-photo-grid reveal"><figure class="media-slot wide"><div class="media-placeholder" role="img" aria-label="Reserved space for a teaching photo"><span>Teaching</span><small>Wide classroom photo</small></div></figure><figure class="media-slot"><div class="media-placeholder" role="img" aria-label="Reserved space for a telescope mentoring photo"><span>Mentorship</span><small>Photo space</small></div></figure></div>
     <div class="subsection-divider reveal"><span>Testimonials!</span></div>
-    <div class="testimonial-grid reveal"><blockquote class="testimonial-placeholder"><p>Student testimonial</p><cite>Quote and course space</cite></blockquote><blockquote class="testimonial-placeholder"><p>Teaching testimonial</p><cite>Quote and attribution space</cite></blockquote></div>
+    <div class="testimonial-carousel reveal" data-testimonial-carousel>
+      <button type="button" data-testimonial-prev aria-label="Previous student testimonial">←</button>
+      <div class="testimonial-slides" aria-live="polite">
+        <blockquote class="testimonial-placeholder" data-testimonial><p>Student testimonial 01</p><cite>Quote and course space</cite></blockquote>
+        <blockquote class="testimonial-placeholder" data-testimonial hidden><p>Student testimonial 02</p><cite>Quote and course space</cite></blockquote>
+        <blockquote class="testimonial-placeholder" data-testimonial hidden><p>Student testimonial 03</p><cite>Quote and course space</cite></blockquote>
+        <div class="testimonial-carousel-meta" data-testimonial-count aria-hidden="true"></div>
+      </div>
+      <button type="button" data-testimonial-next aria-label="Next student testimonial">→</button>
+    </div>
   </div></section>
 
   <section class="page-section" id="advocacy"><div class="section-inner"><div class="callout reveal">
