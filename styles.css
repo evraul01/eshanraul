@@ -396,13 +396,16 @@ html[data-research-mode="scientific"] [data-mode-copy="scientific"] { display: b
 .contact-card .text-link { align-self: flex-start; margin-top: auto; }
 .primary-email { display: inline-block; margin-top: 20px; color: var(--blue-light); font-size: clamp(1.35rem, 3vw, 2.5rem); font-weight: 300; border-bottom: 1px solid var(--line-bright); }
 .social-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.social-row a { padding: 12px 14px; color: var(--muted); border: 1px solid var(--line); font: 400 0.74rem/1 var(--mono); text-transform: uppercase; transition: color 0.2s, border-color 0.2s; }
+.social-row a { display:inline-flex; align-items:center; gap:8px; padding: 12px 14px; color: var(--muted); border: 1px solid var(--line); font: 400 0.74rem/1 var(--mono); text-transform: uppercase; transition: color 0.2s, border-color 0.2s; }
 .social-row a:hover { color: var(--blue-light); border-color: var(--blue); }
+.profile-icon { width:18px; height:18px; flex:0 0 auto; overflow:visible; }
 
 .site-footer { min-height: 96px; display: flex; flex-wrap:wrap; align-items: center; justify-content: space-between; gap: 18px 24px; padding: 25px 4.5vw; color: var(--faint); border-top: 1px solid var(--line); background: rgba(5, 7, 17, 0.45); font: 300 0.7rem/1.5 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; }
 .site-footer p { margin: 0; }
 .footer-build { flex:1 1 420px; max-width:680px; text-align:center; text-transform:none; letter-spacing:.025em; }
 .footer-links { display: flex; gap: 22px; }
+.footer-links a { display:inline-flex; align-items:center; gap:7px; }
+.footer-links .profile-icon { width:15px; height:15px; }
 .footer-links a:hover, .footer-links a:focus { color: var(--blue-light); }
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1); }
