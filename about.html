@@ -9,15 +9,18 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261214d"><script src="script.js?v=20261214d" defer></script>
   <style>
+    /* Let the work photo determine the height of its frame. */
+    #story .media-slot.portrait-slot { width:100%; height:auto !important; min-height:0 !important; max-height:none !important; aspect-ratio:auto !important; display:block; }
+    #story .media-slot.portrait-slot > img { position:static !important; inset:auto !important; width:100% !important; height:auto !important; max-height:none !important; aspect-ratio:auto !important; object-fit:contain !important; transform:none !important; display:block; }
     #interests .favorites-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,3vw,2.5rem); align-items:start; }
     #interests .favorite-group { min-width:0; display:grid; grid-template-rows:auto auto auto auto; gap:.75rem; }
     #interests .favorite-heading, #interests .other-favorites-heading { margin:0; text-align:center; font:500 1rem/1.4 Manrope,sans-serif; }
-    #interests .favorite-poster { margin:0; width:100%; aspect-ratio:2/3; display:block; overflow:hidden; border-radius:.5rem; background:rgba(255,255,255,.035); }
-    #interests .favorite-poster img { width:100%; height:100%; display:block; object-fit:contain; }
+    #interests .favorite-poster { margin:0; width:100%; aspect-ratio:2 / 3; height:auto; min-height:0; display:block; overflow:hidden; border-radius:.5rem; background:rgba(255,255,255,.035); }
+    #interests .favorite-poster img { width:100%; height:100%; display:block; object-fit:cover; object-position:center; }
     #interests .other-favorites-heading { min-height:1.4em; margin-top:.3rem; }
     #interests .favorite-thumbnails { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
     #interests .favorite-thumbnail { margin:0; aspect-ratio:1; min-width:0; overflow:hidden; border-radius:.35rem; background:rgba(255,255,255,.035); }
-    #interests .favorite-thumbnail img { width:100%; height:100%; display:block; object-fit:cover; }
+    #interests .favorite-thumbnail img { width:100%; height:100%; display:block; object-fit:contain; object-position:center; }
     @media (max-width:640px) {
       #interests .favorites-grid { grid-template-columns:minmax(0,1fr); gap:2.5rem; max-width:340px; margin-inline:auto; }
       #interests .other-favorites-heading[aria-hidden="true"] { display:none; }
@@ -76,36 +79,36 @@
 
   <section class="page-section" id="interests"><div class="section-inner">
     <div class="section-heading reveal"><p class="eyebrow"><span>04</span> Beyond astronomy</p><h2 class="section-title">Other interests</h2><p class="body-copy">A place for the interests, places, and communities that shape my life outside research.</p></div>
-    <!-- Local cover art in assets/images takes priority; remote images are fallbacks. -->
+    <!-- Verified artwork URLs are preferred for the updated covers; local copies may serve as fallbacks. -->
     <div class="favorites-grid">
       <article class="favorite-group reveal" aria-label="Favorite games">
         <h3 class="favorite-heading">Favorite Game:</h3>
-        <figure class="favorite-poster"><img src="assets/images/Super-Mario-Galaxy.jpg" data-fallback-src="https://mario.wiki.gallery/images/1/17/NintendoMusic_SuperMarioGalaxy.png" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Super Mario Galaxy" title="Super Mario Galaxy" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        <figure class="favorite-poster"><img src="https://www.mariowiki.com/images/d/d4/Super_Mario_Galaxy_NA_Box_Art.jpg?5c0ee=" data-fallback-src="assets/images/Super-Mario-Galaxy.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Super Mario Galaxy" title="Super Mario Galaxy" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
         <div class="other-favorites-heading" aria-hidden="true"></div>
         <div class="favorite-thumbnails" aria-label="Other favorite games">
           <figure class="favorite-thumbnail"><img src="assets/images/Return-of-the-Obra-Dinn.jpg" data-fallback-src="https://storage.moegirl.org.cn/moegirl/commons/c/c1/Return_of_the_Obra_Dinn.png" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Return of the Obra Dinn" title="Return of the Obra Dinn" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-          <figure class="favorite-thumbnail"><img src="assets/images/Enter-the-Gungeon.jpg" data-fallback-src="https://s.pacn.ws/1/p/x9/enter-the-gungeon-598569.14.jpg?v=ry51az&amp;width=800" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Enter the Gungeon" title="Enter the Gungeon" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-          <figure class="favorite-thumbnail"><img src="assets/images/Team-Fortress-2.jpg" data-fallback-src="https://cdn2.steamgriddb.com/grid/11a7b7635007f3fb3f2c8f56e808de67.png" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Team Fortress 2" title="Team Fortress 2" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQx7w85_AeZhVtAN6XaxzHbPcfz1qbkbJKU80LnkDvm_5oSWFMRI7-encyU7walICoJsvpIQQ&amp;s=10" data-fallback-src="assets/images/Enter-the-Gungeon.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Enter the Gungeon" title="Enter the Gungeon" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="https://static.wikia.nocookie.net/gamesmechanics/images/2/29/Team-Fortress-2-Cover.jpg/revision/latest/scale-to-width-down/862?cb=20150803000453" data-fallback-src="assets/images/Team-Fortress-2.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Team Fortress 2" title="Team Fortress 2" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
         </div>
       </article>
       <article class="favorite-group reveal" aria-label="Favorite movies">
         <h3 class="favorite-heading">Favorite Movie:</h3>
-        <figure class="favorite-poster"><img src="assets/images/Everything-Everywhere-All-at-Once.jpg" data-fallback-src="https://dx35vtwkllhj9.cloudfront.net/a24films/everything-everywhere-all-at-once/images/regions/gb/onesheet.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Everything Everywhere All at Once" title="Everything Everywhere All at Once" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        <figure class="favorite-poster"><img src="https://m.media-amazon.com/images/M/MV5BOWNmMzAzZmQtNDQ1NC00Nzk5LTkyMmUtNGI2N2NkOWM4MzEyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" data-fallback-src="assets/images/Everything-Everywhere-All-at-Once.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Everything Everywhere All at Once" title="Everything Everywhere All at Once" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
         <h4 class="other-favorites-heading">Other Favorites:</h4>
         <div class="favorite-thumbnails" aria-label="Other favorite movies">
-          <figure class="favorite-thumbnail"><img src="assets/images/Sweeney-Todd.jpg" data-fallback-src="https://image.tmdb.org/t/p/w500/rEs4LZ9vpquow3FpvnvlguBw6Nx.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Sweeney Todd: The Demon Barber of Fleet Street" title="Sweeney Todd: The Demon Barber of Fleet Street" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-          <figure class="favorite-thumbnail"><img src="assets/images/No-Country-for-Old-Men.jpg" data-fallback-src="https://www.impawards.com/2007/posters/no_country_for_old_men.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="No Country for Old Men" title="No Country for Old Men" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p170950_p_v12_ab.jpg" data-fallback-src="assets/images/Sweeney-Todd.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Sweeney Todd: The Demon Barber of Fleet Street" title="Sweeney Todd: The Demon Barber of Fleet Street" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p170313_p_v10_as.jpg" data-fallback-src="assets/images/No-Country-for-Old-Men.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="No Country for Old Men" title="No Country for Old Men" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
           <figure class="favorite-thumbnail"><img src="assets/images/The-Lighthouse.jpg" data-fallback-src="https://images.squarespace-cdn.com/content/v1/5a7dcf69d7bdce185884a6b5/1572366874544-IFWER9CSUX2WOKQ9ZD21/LIGOS_105_M3.1V2.1.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="The Lighthouse" title="The Lighthouse" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
         </div>
       </article>
       <article class="favorite-group reveal" aria-label="Favorite books">
         <h3 class="favorite-heading">Favorite Book:</h3>
-        <figure class="favorite-poster"><img src="assets/images/The-Remains-of-the-Day.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780679731726-L.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="The Remains of the Day — Kazuo Ishiguro" title="The Remains of the Day — Kazuo Ishiguro" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        <figure class="favorite-poster"><img src="https://images2.penguinrandomhouse.com/cover/9780679731726" data-fallback-src="assets/images/The-Remains-of-the-Day.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="The Remains of the Day — Kazuo Ishiguro" title="The Remains of the Day — Kazuo Ishiguro" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
         <div class="other-favorites-heading" aria-hidden="true"></div>
         <div class="favorite-thumbnails" aria-label="Other favorite books">
-          <figure class="favorite-thumbnail"><img src="assets/images/Acceptance.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780374104115-M.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Acceptance — Jeff VanderMeer" title="Acceptance — Jeff VanderMeer" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-          <figure class="favorite-thumbnail"><img src="assets/images/Frankenstein.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780141393391-M.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Frankenstein — Mary Shelley" title="Frankenstein — Mary Shelley" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
-          <figure class="favorite-thumbnail"><img src="assets/images/Oathbringer.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780765326379-M.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Oathbringer — Brandon Sanderson" title="Oathbringer — Brandon Sanderson" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="https://images-us.bookshop.org/ingram/9781250824066.jpg?v=a4f64f0450d156d8c45f69dedf7ee3a9&amp;width=600" data-fallback-src="assets/images/Acceptance-10th-Anniversary.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Acceptance — Jeff VanderMeer, 10th anniversary edition" title="Acceptance — Jeff VanderMeer, 10th anniversary edition" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="https://images.penguinrandomhouse.com/cover/9780141439471" data-fallback-src="assets/images/Frankenstein.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Frankenstein — Mary Shelley" title="Frankenstein — Mary Shelley" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="https://images-us.bookshop.org/ingram/9780765326379.jpg?v=33e5ad8a1383958d66de1245b6db5313&amp;width=600" data-fallback-src="assets/images/Oathbringer.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Oathbringer — Brandon Sanderson" title="Oathbringer — Brandon Sanderson" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
         </div>
       </article>
     </div>
