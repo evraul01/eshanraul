@@ -8,14 +8,29 @@
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/about.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261214d"><script src="script.js?v=20261214d" defer></script>
+  <style>
+    #interests .favorites-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,3vw,2.5rem); align-items:start; }
+    #interests .favorite-group { min-width:0; display:grid; grid-template-rows:auto auto auto auto; gap:.75rem; }
+    #interests .favorite-heading, #interests .other-favorites-heading { margin:0; text-align:center; font:500 1rem/1.4 Manrope,sans-serif; }
+    #interests .favorite-poster { margin:0; width:100%; aspect-ratio:2/3; display:block; overflow:hidden; border-radius:.5rem; background:rgba(255,255,255,.035); }
+    #interests .favorite-poster img { width:100%; height:100%; display:block; object-fit:contain; }
+    #interests .other-favorites-heading { min-height:1.4em; margin-top:.3rem; }
+    #interests .favorite-thumbnails { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
+    #interests .favorite-thumbnail { margin:0; aspect-ratio:1; min-width:0; overflow:hidden; border-radius:.35rem; background:rgba(255,255,255,.035); }
+    #interests .favorite-thumbnail img { width:100%; height:100%; display:block; object-fit:cover; }
+    @media (max-width:640px) {
+      #interests .favorites-grid { grid-template-columns:minmax(0,1fr); gap:2.5rem; max-width:340px; margin-inline:auto; }
+      #interests .other-favorites-heading[aria-hidden="true"] { display:none; }
+    }
+  </style>
 </head>
-<body data-page="about"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
+<body data-page="about" data-wip="off"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#story">Background</a><a href="#education">Path</a><a href="#interests">Other Interests</a><a href="#cv">CV</a></nav>
 <main id="main-content">
   <section class="page-hero"><div class="hero-inner reveal"><p class="eyebrow"><span>01</span> About me</p><h1 class="page-title main-title">About Me</h1><p class="lede">I am currently a 3rd-year PhD student in astronomy at UW-Madison studying exoplanets. I am also extremely passionate about science communication, teaching, and public outreach!</p></div></section>
 
   <section class="page-section" id="story"><div class="section-inner split">
-    <div class="split-aside reveal"><p class="eyebrow"><span>02</span> Background</p><h2 class="section-title">How we got here</h2><!-- Replace this placeholder with a headshot. --><figure class="media-slot portrait-slot"><div class="media-placeholder" role="img" aria-label="Reserved space for a headshot"><span>Headshot</span><small>Image space reserved</small></div></figure></div>
+    <div class="split-aside reveal"><p class="eyebrow"><span>02</span> Background</p><h2 class="section-title">How we got here</h2><figure class="media-slot portrait-slot"><img src="assets/images/Eshan-Raul-Work-Photo-1.jpg" alt="Eshan Raul at work" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;object-fit:contain;"></figure></div>
     <div class="prose reveal">
       <p>I was born and raised in Livonia, Michigan, where I was raised by my parents and sister. This is where I made most of my friends for life, and much of my heart still lies there. </p>
       <p>I went to the University of Michigan, Ann Arbor, but began college in engineering before stumbling my way into astrophysics (it takes time!). There, I found my footing and what I wanted to do for life.</p>
@@ -61,11 +76,38 @@
 
   <section class="page-section" id="interests"><div class="section-inner">
     <div class="section-heading reveal"><p class="eyebrow"><span>04</span> Beyond astronomy</p><h2 class="section-title">Other interests</h2><p class="body-copy">A place for the interests, places, and communities that shape my life outside research.</p></div>
-    <!-- Replace these placeholders with personal photographs, then add a short caption for each interest. -->
-    <div class="interest-grid">
-      <figure class="media-slot interest-photo reveal"><div class="media-placeholder" role="img" aria-label="Reserved space for a personal interests photo"><span>Interest 01</span><small>Photo and caption space</small></div></figure>
-      <figure class="media-slot interest-photo reveal"><div class="media-placeholder" role="img" aria-label="Reserved space for a personal interests photo"><span>Interest 02</span><small>Photo and caption space</small></div></figure>
-      <figure class="media-slot interest-photo reveal"><div class="media-placeholder" role="img" aria-label="Reserved space for a personal interests photo"><span>Interest 03</span><small>Photo and caption space</small></div></figure>
+    <!-- Local cover art in assets/images takes priority; remote images are fallbacks. -->
+    <div class="favorites-grid">
+      <article class="favorite-group reveal" aria-label="Favorite games">
+        <h3 class="favorite-heading">Favorite Game:</h3>
+        <figure class="favorite-poster"><img src="assets/images/Super-Mario-Galaxy.jpg" data-fallback-src="https://mario.wiki.gallery/images/1/17/NintendoMusic_SuperMarioGalaxy.png" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Super Mario Galaxy" title="Super Mario Galaxy" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        <div class="other-favorites-heading" aria-hidden="true"></div>
+        <div class="favorite-thumbnails" aria-label="Other favorite games">
+          <figure class="favorite-thumbnail"><img src="assets/images/Return-of-the-Obra-Dinn.jpg" data-fallback-src="https://storage.moegirl.org.cn/moegirl/commons/c/c1/Return_of_the_Obra_Dinn.png" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Return of the Obra Dinn" title="Return of the Obra Dinn" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="assets/images/Enter-the-Gungeon.jpg" data-fallback-src="https://s.pacn.ws/1/p/x9/enter-the-gungeon-598569.14.jpg?v=ry51az&amp;width=800" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Enter the Gungeon" title="Enter the Gungeon" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="assets/images/Team-Fortress-2.jpg" data-fallback-src="https://cdn2.steamgriddb.com/grid/11a7b7635007f3fb3f2c8f56e808de67.png" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Team Fortress 2" title="Team Fortress 2" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        </div>
+      </article>
+      <article class="favorite-group reveal" aria-label="Favorite movies">
+        <h3 class="favorite-heading">Favorite Movie:</h3>
+        <figure class="favorite-poster"><img src="assets/images/Everything-Everywhere-All-at-Once.jpg" data-fallback-src="https://dx35vtwkllhj9.cloudfront.net/a24films/everything-everywhere-all-at-once/images/regions/gb/onesheet.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Everything Everywhere All at Once" title="Everything Everywhere All at Once" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        <h4 class="other-favorites-heading">Other Favorites:</h4>
+        <div class="favorite-thumbnails" aria-label="Other favorite movies">
+          <figure class="favorite-thumbnail"><img src="assets/images/Sweeney-Todd.jpg" data-fallback-src="https://image.tmdb.org/t/p/w500/rEs4LZ9vpquow3FpvnvlguBw6Nx.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Sweeney Todd: The Demon Barber of Fleet Street" title="Sweeney Todd: The Demon Barber of Fleet Street" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="assets/images/No-Country-for-Old-Men.jpg" data-fallback-src="https://www.impawards.com/2007/posters/no_country_for_old_men.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="No Country for Old Men" title="No Country for Old Men" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="assets/images/The-Lighthouse.jpg" data-fallback-src="https://images.squarespace-cdn.com/content/v1/5a7dcf69d7bdce185884a6b5/1572366874544-IFWER9CSUX2WOKQ9ZD21/LIGOS_105_M3.1V2.1.jpg" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="The Lighthouse" title="The Lighthouse" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        </div>
+      </article>
+      <article class="favorite-group reveal" aria-label="Favorite books">
+        <h3 class="favorite-heading">Favorite Book:</h3>
+        <figure class="favorite-poster"><img src="assets/images/The-Remains-of-the-Day.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780679731726-L.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="The Remains of the Day — Kazuo Ishiguro" title="The Remains of the Day — Kazuo Ishiguro" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        <div class="other-favorites-heading" aria-hidden="true"></div>
+        <div class="favorite-thumbnails" aria-label="Other favorite books">
+          <figure class="favorite-thumbnail"><img src="assets/images/Acceptance.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780374104115-M.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Acceptance — Jeff VanderMeer" title="Acceptance — Jeff VanderMeer" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="assets/images/Frankenstein.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780141393391-M.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Frankenstein — Mary Shelley" title="Frankenstein — Mary Shelley" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+          <figure class="favorite-thumbnail"><img src="assets/images/Oathbringer.jpg" data-fallback-src="https://covers.openlibrary.org/b/isbn/9780765326379-M.jpg?default=false" onerror="this.onerror=null;this.src=this.dataset.fallbackSrc;" alt="Oathbringer — Brandon Sanderson" title="Oathbringer — Brandon Sanderson" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+        </div>
+      </article>
     </div>
   </div></section>
 

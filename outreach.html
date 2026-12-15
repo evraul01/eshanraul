@@ -8,8 +8,54 @@
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/outreach.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261214d"><script src="script.js?v=20261214d" defer></script>
+  <style>
+    /* Equal-sized public event photographs, without stretching. */
+    #public-engagement .equal-outreach-photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    #public-engagement .equal-outreach-photos > .media-slot {
+      grid-column: auto;
+      grid-row: auto;
+      width: 100%;
+      min-width: 0;
+      min-height: 0;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+      overflow: hidden;
+    }
+    #public-engagement .equal-outreach-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 680px) {
+      #public-engagement .equal-outreach-photos { grid-template-columns: minmax(0, 1fr); }
+    }
+    /* Use the teaching carousel's layout, with uncropped image slides. */
+    .outreach-image-carousel .outreach-testimonial-slide {
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      display: block;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .outreach-image-carousel .outreach-testimonial-slide[hidden] { display: none !important; }
+    .outreach-image-carousel .outreach-testimonial-slide img {
+      display: block;
+      width: 100%;
+      height: clamp(220px, 48vw, 600px);
+      object-fit: contain;
+    }
+    .outreach-image-carousel .testimonial-slides { min-width: 0; }
+  </style>
 </head>
-<body data-page="outreach"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
+<body data-page="outreach" data-wip="off"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#communication">Press</a><a href="#public-engagement">Public Events</a><a href="#teaching">Teaching</a><a href="#speaking">Speaking</a></nav>
 <main id="main-content">
   <section class="page-hero"><div class="hero-inner reveal"><p class="eyebrow"><span>01</span> Outreach</p><h1 class="page-title main-title">Outreach &<br>Communication</h1><p class="lede">I give research talks, teach astronomy, organize public observing, speak on podcasts, and advocate for science.</p></div></section>
@@ -21,14 +67,19 @@
       <article class="feature-card reveal"><p class="kicker">Universe Today · 2024</p><h3>First Ever Steam World Found by JWST</h3><p>A podcast conversation about GJ 9827 d and what its water-rich atmosphere means.</p><a class="text-link" href="https://youtu.be/DvEQDv4yg0c?si=GJRHOBLjfhY2jLCT" target="_blank" rel="noreferrer">Listen <span>↗</span></a></article>
       <article class="feature-card reveal"><p class="kicker">AAS · 2025</p><h3>Rocket Science Needs Rocket Fuel</h3><p>An early-career scientist’s account of advocating for federal research support on Capitol Hill.</p><a class="text-link" href="https://aas.org/posts/news/2025/05/rocket-science-needs-rocket-fuel-early-scientists-experience-hill" target="_blank" rel="noreferrer">Read article <span>↗</span></a></article>
     </div>
-    <!-- Suggested images: reporting at MIT Technology Review, podcast recording, or press-related event. -->
-    <div class="section-photo-grid reveal"><figure class="media-slot wide"><div class="media-placeholder" role="img" aria-label="Reserved space for a science communication photo"><span>Science communication</span><small>Wide photo space</small></div></figure><figure class="media-slot"><div class="media-placeholder" role="img" aria-label="Reserved space for a media photo"><span>Media</span><small>Photo space</small></div></figure></div>
+    <div class="section-photo-grid reveal">
+      <figure class="media-slot wide"><img src="assets/images/Eshan-Raul-Science-Communication-Presentation-Pictur-1.jpg" alt="Eshan Raul giving a science communication presentation" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;"></figure>
+      <figure class="media-slot"><img src="assets/images/Eshan-Raul-Science-Communication-Picture-1.jpg" alt="Eshan Raul participating in science communication" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;"></figure>
+    </div>
   </div></section>
 
   <section class="page-section tint" id="public-engagement"><div class="section-inner">
     <div class="section-heading reveal"><p class="eyebrow"><span>03</span> Public engagement</p><h2 class="section-title">Recent Public Talks & Events</h2></div>
-    <!-- Replace these placeholders with outreach and presentation photographs. -->
-    <div class="outreach-media-grid reveal"><figure class="media-slot"><div class="media-placeholder" role="img" aria-label="Reserved space for a public outreach photo"><span>Public outreach</span><small>Photo space reserved</small></div></figure><figure class="media-slot"><div class="media-placeholder" role="img" aria-label="Reserved space for a stargazing photo"><span>Stargazing</span><small>Photo space reserved</small></div></figure><figure class="media-slot"><div class="media-placeholder" role="img" aria-label="Reserved space for a presentation photo"><span>Presentation</span><small>Photo space reserved</small></div></figure></div>
+    <div class="outreach-media-grid reveal equal-outreach-photos">
+      <figure class="media-slot"><img src="assets/images/Eshan-Raul-Public-Talk-Picture.JPG" alt="Eshan Raul giving a public talk" loading="lazy" decoding="async"></figure>
+      <figure class="media-slot"><img src="assets/images/Eshan-Raul-Hands-On-Outreach-Picture-Cropped.jpg" alt="Eshan Raul leading a hands-on outreach activity" loading="lazy" decoding="async"></figure>
+      <figure class="media-slot"><img src="assets/images/Eshan-Raul-Outreach-Picture.HEIC" alt="Eshan Raul participating in public outreach" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/Eshan-Raul-Outreach-Picture.jpg';"></figure>
+    </div>
     <div class="timeline outreach-timeline" style="margin-top: 64px;">
       <article class="timeline-item reveal"><time>Oct 2026</time><div class="timeline-dot"></div><div><p class="kicker">Organizer</p><h3>Science on the Square</h3><p>Public stargazing for the Wisconsin Science Festival.</p></div></article>
       <article class="timeline-item reveal"><time>Aug 2026</time><div class="timeline-dot"></div><div><p class="kicker">State park talks</p><h3>Yellowstone Lake & Wyalusing State Parks</h3><p>Astronomy programs for park visitors under Wisconsin skies.</p></div></article>
@@ -38,7 +89,20 @@
     </div>
     <div class="button-row reveal"><a class="button button-secondary" href="assets/Eshan_Raul_Curriculum_Vitae.pdf" target="_blank">See all presentations <span>↗</span></a></div>
     <div class="subsection-divider reveal"><span>Testimonials!</span></div>
-    <div class="testimonial-grid one-up reveal"><blockquote class="testimonial-placeholder"><p>Outreach testimonial</p><cite>Quote and attribution space</cite></blockquote></div>
+    <div class="testimonial-carousel reveal outreach-image-carousel" data-outreach-carousel role="region" aria-label="Outreach testimonials">
+      <button type="button" data-outreach-prev aria-label="Previous outreach testimonial" aria-controls="outreach-testimonial-slides">←</button>
+      <div class="testimonial-slides" id="outreach-testimonial-slides">
+        <figure class="testimonial-card outreach-testimonial-slide" data-outreach-slide><img src="assets/images/Outreach-Testimonal-1.jpg" alt="Outreach testimonial 1 of 7" loading="lazy" decoding="async"></figure>
+        <figure class="testimonial-card outreach-testimonial-slide" data-outreach-slide hidden><img src="assets/images/Outreach-Testimonal-2.jpg" alt="Outreach testimonial 2 of 7" loading="lazy" decoding="async"></figure>
+        <figure class="testimonial-card outreach-testimonial-slide" data-outreach-slide hidden><img src="assets/images/Outreach-Testimonal-3.jpg" alt="Outreach testimonial 3 of 7" loading="lazy" decoding="async"></figure>
+        <figure class="testimonial-card outreach-testimonial-slide" data-outreach-slide hidden><img src="assets/images/Outreach-Testimonal-4.jpg" alt="Outreach testimonial 4 of 7" loading="lazy" decoding="async"></figure>
+        <figure class="testimonial-card outreach-testimonial-slide" data-outreach-slide hidden><img src="assets/images/Outreach-Testimonal-5.jpg" alt="Outreach testimonial 5 of 7" loading="lazy" decoding="async"></figure>
+        <figure class="testimonial-card outreach-testimonial-slide" data-outreach-slide hidden><img src="assets/images/Outreach-Testimonal-6.jpg" alt="Outreach testimonial 6 of 7" loading="lazy" decoding="async"></figure>
+        <figure class="testimonial-card outreach-testimonial-slide" data-outreach-slide hidden><img src="assets/images/Outreach-Testimonal-7.jpg" alt="Outreach testimonial 7 of 7" loading="lazy" decoding="async"></figure>
+        <div class="testimonial-carousel-meta" data-outreach-count aria-live="polite" aria-atomic="true">1 / 7</div>
+      </div>
+      <button type="button" data-outreach-next aria-label="Next outreach testimonial" aria-controls="outreach-testimonial-slides">→</button>
+    </div>
   </div></section>
 
   <section class="page-section tint" id="teaching"><div class="section-inner">
@@ -47,7 +111,9 @@
       <div class="prose reveal"><p>Astronomy can invite people into science through questions that already feel personal: Where did we come from? Are there other worlds like ours? Are we alone? I want to use those questions, which drive me to do what I do, as a starting point for others to find their own interest in the Universe.</p><p>I was a graduate teaching assistant for <strong>ASTRON 104: Our Exploration of the Solar System</strong> and previously taught <strong>ASTRON 170: The Dark Side of the Universe</strong> at UW-Madison. I also worked as an undergraduate grader for statistical and thermal physics at Michigan.</p></div>
     </div>
     <!-- Suggested images: classroom instruction, telescope training, or student activities. -->
+    <!-- Teaching and mentorship photo placeholders (hidden for now).
     <div class="section-photo-grid reveal"><figure class="media-slot wide"><div class="media-placeholder" role="img" aria-label="Reserved space for a teaching photo"><span>Teaching</span><small>Wide classroom photo</small></div></figure><figure class="media-slot"><div class="media-placeholder" role="img" aria-label="Reserved space for a telescope mentoring photo"><span>Mentorship</span><small>Photo space</small></div></figure></div>
+    -->
     <div class="subsection-divider reveal"><span>Testimonials!</span></div>
     <div class="testimonial-carousel reveal" data-testimonial-carousel>
       <button type="button" data-testimonial-prev aria-label="Previous student testimonial">←</button>
@@ -74,4 +140,42 @@
     <p>I’m available for research talks, public astronomy programs, classroom visits, podcasts, and media conversations.</p>
     <div class="button-row"><a class="button button-primary" href="contact.html">Get in touch <span>↗</span></a></div>
   </div></div></section>
-</main><div data-site-footer></div></body></html>
+</main><div data-site-footer></div>
+<script>
+  // Independent image carousel; leave the teaching carousel's script untouched.
+  (() => {
+    const carousel = document.querySelector('[data-outreach-carousel]');
+    if (!carousel) return;
+    const slides = Array.from(carousel.querySelectorAll('[data-outreach-slide]'));
+    if (!slides.length) return;
+    const count = carousel.querySelector('[data-outreach-count]');
+    let current = 0;
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      count.textContent = `${current + 1} / ${slides.length}`;
+    }
+    carousel.querySelector('[data-outreach-prev]').addEventListener('click', () => show(current - 1));
+    carousel.querySelector('[data-outreach-next]').addEventListener('click', () => show(current + 1));
+    carousel.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+    const slideArea = carousel.querySelector('.testimonial-slides');
+    let start = null;
+    slideArea.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    }, { passive: true });
+    slideArea.addEventListener('touchend', event => {
+      if (!start || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - start.x;
+      const dy = event.changedTouches[0].clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    slideArea.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+    show(0);
+  })();
+</script>
+</body></html>
