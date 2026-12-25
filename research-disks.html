@@ -7,51 +7,61 @@
   <meta name="theme-color" content="#050711"><title>Protoplanetary Disk Chemistry | Eshan Raul</title>
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/research-disks.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224a"><script src="script.js?v=20261224a" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224b"><script src="script.js?v=20261224b" defer></script>
 </head>
 <body class="research-detail-page research-disks-page" data-page="research"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#project-overview">Overview</a><a href="#project-publications">Publications</a></nav>
 <main id="main-content">
   <section class="page-hero"><nav class="project-pager" aria-label="Research project navigation"><a href="research-dynamics.html"><span>← Previous</span> Dynamics</a><a class="project-overview" href="research.html">All research</a><a href="research-atmospheres.html"><span>Next →</span> Atmospheres</a></nav><svg class="field-scene disk-scene" viewBox="0 0 900 520" aria-hidden="true"><defs><filter id="disk-wide-glow" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="12"/></filter><filter id="disk-line-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="disk-front-half"><rect x="360" y="260" width="580" height="260"/></clipPath></defs>
-      <g class="disk-plane" transform="rotate(-7 650 260)"><g class="disk-halo" filter="url(#disk-wide-glow)"><ellipse cx="650" cy="260" rx="250" ry="104"/><ellipse cx="650" cy="260" rx="153" ry="64"/><ellipse cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-bands" filter="url(#disk-line-glow)"><ellipse class="disk-band outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="disk-band middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="disk-band inner" cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-rim-lines"><ellipse class="rim-outer" cx="650" cy="260" rx="262" ry="100"/><ellipse class="rim-middle" cx="650" cy="260" rx="161" ry="60"/><ellipse class="rim-inner" cx="650" cy="260" rx="90" ry="31"/></g><g class="disk-flow-arcs"><ellipse class="flow-outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="flow-middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="flow-inner" cx="650" cy="260" rx="82" ry="34"/></g>
-      <g class="disk-accretion-streams">
-        <!-- Three paths feed the upper hemisphere and three feed the lower hemisphere from the inner band. -->
+      <g class="disk-plane" transform="rotate(-7 650 260)">
+        <!-- Lower funnels pass behind the ring bands. The mask keeps them from shining through the translucent SVG strokes. -->
         <defs>
-          <radialGradient id="disk-funnel-gold" gradientUnits="userSpaceOnUse" cx="650" cy="260" r="100">
+          <radialGradient id="disk-funnel-gold" gradientUnits="userSpaceOnUse" cx="650" cy="260" r="83">
             <stop offset="0" stop-color="#fff1c7"/><stop offset=".46" stop-color="#ffdb9b"/><stop offset="1" stop-color="#ff9e58" stop-opacity=".55"/>
           </radialGradient>
-          <path id="disk-funnel-upper-left" pathLength="100" d="M576 274C569 249 574 206 595 202C616 199 619 234 638 246"/>
-          <path id="disk-funnel-upper-center" pathLength="100" d="M642 226C626 203 626 181 642 187C655 192 649 221 650 241"/>
-          <path id="disk-funnel-upper-right" pathLength="100" d="M726 247C733 220 720 193 702 190C683 187 670 224 661 244"/>
-          <path id="disk-funnel-lower-left" pathLength="100" d="M573 253C561 278 572 314 599 313C616 312 625 289 638 275"/>
-          <path id="disk-funnel-lower-center" pathLength="100" d="M659 294C667 310 659 325 649 319C636 312 648 294 649 279"/>
-          <path id="disk-funnel-lower-right" pathLength="100" d="M711 282C734 304 713 331 692 326C671 322 672 293 662 275"/>
+          <path id="disk-funnel-upper-left" pathLength="100" d="M587 282C580 260 585 231 598 229C616 226 623 239 638 245"/>
+          <path id="disk-funnel-upper-right" pathLength="100" d="M712 238C714 224 704 211 693 214C677 218 669 234 660 243"/>
+          <path id="disk-funnel-lower-left" pathLength="100" d="M593 284C607 286 619 277 639 275"/>
+          <path id="disk-funnel-lower-right" pathLength="100" d="M706 284C692 288 677 282 661 275"/>
+          <mask id="disk-funnel-ring-occlusion" maskUnits="userSpaceOnUse" x="360" y="115" width="580" height="290">
+            <rect x="360" y="115" width="580" height="290" fill="white"/>
+            <g fill="none" stroke="black">
+              <ellipse cx="650" cy="260" rx="250" ry="104" stroke-width="32"/>
+              <ellipse cx="650" cy="260" rx="153" ry="64" stroke-width="27"/>
+              <ellipse cx="650" cy="260" rx="82" ry="34" stroke-width="21"/>
+            </g>
+          </mask>
         </defs>
-        <g class="disk-funnel-veils">
-          <use href="#disk-funnel-upper-left"/>
-          <use href="#disk-funnel-upper-center"/>
-          <use href="#disk-funnel-upper-right"/>
-          <use href="#disk-funnel-lower-left"/>
-          <use href="#disk-funnel-lower-center"/>
-          <use href="#disk-funnel-lower-right"/>
+        <g class="disk-accretion-streams" mask="url(#disk-funnel-ring-occlusion)">
+          <g class="disk-funnel-veils">
+            <use href="#disk-funnel-lower-left"/>
+            <use href="#disk-funnel-lower-right"/>
+          </g>
+          <g class="disk-funnel-threads">
+            <use href="#disk-funnel-lower-left"/>
+            <use href="#disk-funnel-lower-right"/>
+          </g>
+          <g class="disk-funnel-flow">
+            <use href="#disk-funnel-lower-left" style="--flow-time:4.3s;--flow-delay:-2.8s"/>
+            <use href="#disk-funnel-lower-right" style="--flow-time:4.8s;--flow-delay:-4.1s"/>
+          </g>
         </g>
-        <g class="disk-funnel-threads">
-          <use href="#disk-funnel-upper-left"/>
-          <use href="#disk-funnel-upper-center"/>
-          <use href="#disk-funnel-upper-right"/>
-          <use href="#disk-funnel-lower-left"/>
-          <use href="#disk-funnel-lower-center"/>
-          <use href="#disk-funnel-lower-right"/>
+        <g class="disk-halo" filter="url(#disk-wide-glow)"><ellipse cx="650" cy="260" rx="250" ry="104"/><ellipse cx="650" cy="260" rx="153" ry="64"/><ellipse cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-bands" filter="url(#disk-line-glow)"><ellipse class="disk-band outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="disk-band middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="disk-band inner" cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-rim-lines"><ellipse class="rim-outer" cx="650" cy="260" rx="262" ry="100"/><ellipse class="rim-middle" cx="650" cy="260" rx="161" ry="60"/><ellipse class="rim-inner" cx="650" cy="260" rx="90" ry="31"/></g><g class="disk-flow-arcs"><ellipse class="flow-outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="flow-middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="flow-inner" cx="650" cy="260" rx="82" ry="34"/></g>
+        <g class="disk-accretion-streams">
+          <g class="disk-funnel-veils">
+            <use href="#disk-funnel-upper-left"/>
+            <use href="#disk-funnel-upper-right"/>
+          </g>
+          <g class="disk-funnel-threads">
+            <use href="#disk-funnel-upper-left"/>
+            <use href="#disk-funnel-upper-right"/>
+          </g>
+          <g class="disk-funnel-flow">
+            <use href="#disk-funnel-upper-left" style="--flow-time:4.9s;--flow-delay:-1.3s"/>
+            <use href="#disk-funnel-upper-right" style="--flow-time:4.6s;--flow-delay:-3.1s"/>
+          </g>
         </g>
-        <g class="disk-funnel-flow">
-          <use href="#disk-funnel-upper-left" style="--flow-time:5.9s;--flow-delay:-1.3s"/>
-          <use href="#disk-funnel-upper-center" style="--flow-time:6.6s;--flow-delay:-4.7s"/>
-          <use href="#disk-funnel-upper-right" style="--flow-time:5.5s;--flow-delay:-3.1s"/>
-          <use href="#disk-funnel-lower-left" style="--flow-time:6.4s;--flow-delay:-2.8s"/>
-          <use href="#disk-funnel-lower-center" style="--flow-time:7.1s;--flow-delay:-0.8s"/>
-          <use href="#disk-funnel-lower-right" style="--flow-time:5.8s;--flow-delay:-4.1s"/>
-        </g>
-      </g></g>
+      </g>
       <g class="disk-protoplanets" transform="rotate(-7 650 260)"><g class="scene-protoplanet proto-outer"><circle r="3.8"/><animateMotion dur="48s" repeatCount="indefinite" path="M858 260A208 84 0 1 1 442 260A208 84 0 1 1 858 260"/></g><g class="scene-protoplanet proto-inner"><circle r="2.3"/><animateMotion dur="27s" begin="-9s" repeatCount="indefinite" path="M768 260A118 49 0 1 1 532 260A118 49 0 1 1 768 260"/></g><g class="scene-protoplanet proto-close"><circle r="2.6"/><animateMotion dur="13s" begin="-3s" repeatCount="indefinite" path="M700 260A50 20 0 1 1 600 260A50 20 0 1 1 700 260"/></g></g><circle class="scene-star disk-star-volume" cx="650" cy="260" r="20"/><g class="disk-protoplanets" clip-path="url(#disk-front-half)" transform="rotate(-7 650 260)"><g class="scene-protoplanet proto-close"><circle r="2.6"/><animateMotion dur="13s" begin="-3s" repeatCount="indefinite" path="M700 260A50 20 0 1 1 600 260A50 20 0 1 1 700 260"/></g></g></svg><div class="hero-inner page-hero-grid">
     <div class="reveal"><p class="eyebrow"><span>Research 04</span> Protoplanetary disk chemistry</p><h1 class="page-title">Protoplanetary<br>Disk Chemistry</h1></div>
     <div class="mode-panel reveal"><strong data-mode-prompt>Want a simpler explanation?</strong><span>Explanation level</span><div class="mode-toggle" role="group" aria-label="Choose research explanation level"><button type="button" data-research-mode="scientific" aria-pressed="true">Scientific</button><button type="button" data-research-mode="simple" aria-pressed="false">Plain language</button></div></div>

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#050711"><title>Exoplanet Atmospheres | Eshan Raul</title>
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/research-atmospheres.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224a"><script src="script.js?v=20261224a" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224b"><script src="script.js?v=20261224b" defer></script>
 </head>
 <body class="research-detail-page research-atmospheres-page" data-page="research"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#project-overview">Overview</a><a href="#project-publications">Publications</a></nav>
@@ -15,7 +15,7 @@
   <section class="page-hero"><nav class="project-pager" aria-label="Research project navigation"><a href="research-disks.html"><span>← Previous</span> Disk chemistry</a><a class="project-overview" href="research.html">All research</a><a href="research-technosignatures.html"><span>Next →</span> Technosignatures</a></nav><svg class="field-scene atmosphere-scene" viewBox="0 0 900 520" aria-hidden="true">
       <defs>
         <radialGradient id="atmo-stellar-disc" cx=".58" cy=".47" r=".58">
-          <stop offset="0" stop-color="#89eaf0"/><stop offset=".73" stop-color="#46b9c8"/><stop offset="1" stop-color="#216c89"/>
+          <stop offset="0" stop-color="#e0ffff"/><stop offset=".46" stop-color="#a8f1f5"/><stop offset=".78" stop-color="#60c8de"/><stop offset="1" stop-color="#2c83ab"/>
         </radialGradient>
         <radialGradient id="atmo-green-haze">
           <stop offset="0" stop-color="#255b3c" stop-opacity=".18"/><stop offset=".66" stop-color="#3caa67" stop-opacity=".3"/>
@@ -35,32 +35,55 @@
         <linearGradient id="atmo-blocked-off-axis" href="#atmo-blocked-light" x1="638" x2="656"/>
         <clipPath id="atmo-star-clip"><circle cx="108" cy="260" r="143"/></clipPath>
         <clipPath id="atmo-beam-launches">
-          <rect x="215.7" y="163" width="684.3" height="18"/>
-          <rect x="227.7" y="181" width="672.3" height="18"/>
-          <rect x="236.2" y="199" width="663.8" height="18"/>
-          <rect x="241.4" y="215" width="658.6" height="18"/>
-          <rect x="244.9" y="233" width="655.1" height="18"/>
-          <rect x="246" y="251" width="654" height="18"/>
-          <rect x="244.9" y="269" width="655.1" height="18"/>
-          <rect x="241.4" y="287" width="658.6" height="18"/>
-          <rect x="236.2" y="303" width="663.8" height="18"/>
-          <rect x="227.7" y="321" width="672.3" height="18"/>
-          <rect x="215.7" y="339" width="684.3" height="18"/>
+          <rect x="147.16" y="119.5" width="752.84" height="11"/>
+          <rect x="172.94" y="131.5" width="727.06" height="11"/>
+          <rect x="196.73" y="146.5" width="703.27" height="11"/>
+          <rect x="215.72" y="166.5" width="684.28" height="11"/>
+          <rect x="227.7" y="184.5" width="672.3" height="11"/>
+          <rect x="236.21" y="202.5" width="663.79" height="11"/>
+          <rect x="241.39" y="218.5" width="658.61" height="11"/>
+          <rect x="244.86" y="236.5" width="655.14" height="11"/>
+          <rect x="246" y="254.5" width="654" height="11"/>
+          <rect x="244.86" y="272.5" width="655.14" height="11"/>
+          <rect x="241.39" y="290.5" width="658.61" height="11"/>
+          <rect x="236.21" y="306.5" width="663.79" height="11"/>
+          <rect x="227.7" y="324.5" width="672.3" height="11"/>
+          <rect x="215.72" y="342.5" width="684.28" height="11"/>
+          <rect x="196.73" y="362.5" width="703.27" height="11"/>
+          <rect x="172.94" y="377.5" width="727.06" height="11"/>
+          <rect x="147.16" y="389.5" width="752.84" height="11"/>
         </clipPath>
-        <path id="atmo-wave" d="M0 0 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7 c10 1.7 20 2.7 30 2.7 s20-1 30-2.7 s20-2.7 30-2.7 s20 1 30 2.7"/>
+        <path id="atmo-wave-cycle" d="M0 0 c10 .37 20 .65 30 .65 c10 0 20-.28 30-.65 c10-.37 20-.65 30-.65 c10 0 20 .28 30 .65"/>
+        <g id="atmo-wave">
+          <use href="#atmo-wave-cycle" x="0"/>
+          <use href="#atmo-wave-cycle" x="120"/>
+          <use href="#atmo-wave-cycle" x="240"/>
+          <use href="#atmo-wave-cycle" x="360"/>
+          <use href="#atmo-wave-cycle" x="480"/>
+          <use href="#atmo-wave-cycle" x="600"/>
+          <use href="#atmo-wave-cycle" x="720"/>
+          <use href="#atmo-wave-cycle" x="840"/>
+          <use href="#atmo-wave-cycle" x="960"/>
+        </g>
         <g id="atmo-wave-band" fill="none" stroke="white">
           <use href="#atmo-wave" stroke-width="8.5" opacity=".23"/>
           <use href="#atmo-wave" stroke-width="4.1" opacity=".82"/>
         </g>
-        <mask id="atmo-beam-clear" maskUnits="userSpaceOnUse" x="0" y="156" width="900" height="208">
+        <mask id="atmo-beam-clear" maskUnits="userSpaceOnUse" x="0" y="112" width="900" height="296">
           <g clip-path="url(#atmo-beam-launches)">
             <g class="atmo-wave-travel">
-              <use href="#atmo-wave-band" y="172"/>
-              <use href="#atmo-wave-band" y="190"/>
-              <use href="#atmo-wave-band" y="208"/>
-              <use href="#atmo-wave-band" y="312"/>
-              <use href="#atmo-wave-band" y="330"/>
-              <use href="#atmo-wave-band" y="348"/>
+              <use href="#atmo-wave-band" y="125" opacity="0.3"/>
+              <use href="#atmo-wave-band" y="137" opacity="0.43"/>
+              <use href="#atmo-wave-band" y="152" opacity="0.57"/>
+              <use href="#atmo-wave-band" y="172" opacity="0.73"/>
+              <use href="#atmo-wave-band" y="190" opacity="0.86"/>
+              <use href="#atmo-wave-band" y="208" opacity="0.94"/>
+              <use href="#atmo-wave-band" y="312" opacity="0.94"/>
+              <use href="#atmo-wave-band" y="330" opacity="0.86"/>
+              <use href="#atmo-wave-band" y="348" opacity="0.73"/>
+              <use href="#atmo-wave-band" y="368" opacity="0.57"/>
+              <use href="#atmo-wave-band" y="383" opacity="0.43"/>
+              <use href="#atmo-wave-band" y="395" opacity="0.3"/>
             </g>
           </g>
         </mask>
@@ -95,7 +118,7 @@
         <path class="atmo-contrast atmo-star-feature c" d="M49 328Q79 318 102 328T150 325 M87 347Q97 340 112 346"/>
       </g>
       <circle cx="684" cy="260" r="44" fill="url(#atmo-green-haze)"/>
-      <rect class="atmo-light-beam" x="0" y="156" width="900" height="208" fill="url(#atmo-free-light)" mask="url(#atmo-beam-clear)"/>
+      <rect class="atmo-light-beam" x="0" y="112" width="900" height="296" fill="url(#atmo-free-light)" mask="url(#atmo-beam-clear)"/>
       <rect class="atmo-light-beam" x="0" y="156" width="900" height="208" fill="url(#atmo-filtered-light)" mask="url(#atmo-beam-filtered)"/>
       <rect class="atmo-light-beam" x="0" y="156" width="900" height="208" fill="url(#atmo-blocked-light)" mask="url(#atmo-beam-absorbed)"/>
       <rect class="atmo-light-beam" x="0" y="156" width="900" height="208" fill="url(#atmo-blocked-off-axis)" mask="url(#atmo-beam-absorbed-sides)"/>

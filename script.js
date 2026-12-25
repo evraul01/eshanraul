@@ -48,10 +48,14 @@ function drawTechScene(time=performance.now()){
       if(trail)trail.style.opacity="0";
       return;
     }
-    const from=Number(ship.dataset.from),to=Number(ship.dataset.to),duration=Number(ship.dataset.duration);
+    const duration=Number(ship.dataset.duration);
     const trailFade=1.8,cycle=duration+2.3;
-    const departure=firstDeparture+Math.floor((seconds-firstDeparture)/cycle)*cycle;
+    const trip=Math.floor((seconds-firstDeparture)/cycle);
+    const departure=firstDeparture+trip*cycle;
     const local=seconds-departure,arrival=departure+duration;
+    // Only the opening trip has a shared origin. Subsequent trips use the original routes.
+    const from=trip===0?1:Number(ship.dataset.from);
+    const to=Number(trip===0?(ship.dataset.openingTo??ship.dataset.to):ship.dataset.to);
     const start=techPlanetState(from,departure),end=techPlanetState(to,arrival);
     const route={start,end,delta:shortestAngle(start.angle,end.angle)};
     const flying=local<duration,progress=Math.min(local/duration,1);

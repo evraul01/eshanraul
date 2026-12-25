@@ -110,11 +110,15 @@ main, [data-site-footer] { position: relative; z-index: 2; }
 .world-link:hover .world, .world-link:focus-visible .world { transform: scale(1.35); filter: brightness(1.22); }
 .atmosphere-world .world {
   width:32px; height:32px;
-  background:radial-gradient(circle,#6cdb85 0%,#54ca78 23%,rgba(61,194,106,.95) 36%,rgba(61,194,106,.55) 54%,rgba(73,205,121,.19) 74%,transparent 100%);
-  filter:blur(1.5px);
+  background:radial-gradient(circle,rgba(97,204,128,.50) 0%,rgba(61,194,106,.42) 42%,rgba(73,205,121,.21) 62%,transparent 84%);
+}
+.atmosphere-world .world::before {
+  content:""; position:absolute; inset:7px; border-radius:50%;
+  background:radial-gradient(circle,#59cd7e 13%,#41af63 61%,#298749 100%);
+  box-shadow:0 0 4px 2px rgba(73,205,121,.38);
 }
 .world-link.atmosphere-world:is(:hover,:focus-visible) .world,
-.stellar-system:has([data-system-label="atmospheres"]:hover) .atmosphere-world .world { filter:blur(1.5px) brightness(1.22); }
+.stellar-system:has([data-system-label="atmospheres"]:hover) .atmosphere-world .world { filter:brightness(1.18); }
 .technosignature-world .world { width: 10px; height: 10px; background: var(--violet); box-shadow: 0 0 7px rgba(142,134,255,.7); }
 .radio-waves { position: absolute; left: 50%; top: calc(50% - 17px); width: 48px; height: 34px; overflow: visible; fill: none; stroke: rgba(207,202,255,.98); stroke-width: 2.05; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(142,134,255,.78)); transform-origin: 0 17px; animation:signal-spin 13s linear infinite; }
 .radio-waves path { transform-origin: 10px 17px; animation: radio-pulse 2.4s ease-out infinite; }.radio-waves path:nth-child(2) { animation-delay: .28s; }.radio-waves path:nth-child(3) { animation-delay: .56s; }
@@ -608,11 +612,11 @@ html[data-motion="reduced"] .motion-hint { opacity:0; visibility:hidden; transfo
 
 /* ===== 2026-12-18 website polish pass ===== */
 .media-slot{border:1px solid rgba(117,220,234,.18);box-shadow:0 18px 42px rgba(0,0,0,.16),0 0 28px rgba(20,177,201,.035);background:linear-gradient(145deg,rgba(20,177,201,.035),rgba(9,13,27,.46))}.media-slot::before,.media-slot::after{display:none!important}#interests .favorite-poster,#interests .favorite-thumbnail{border:1px solid rgba(117,220,234,.14);box-shadow:0 12px 28px rgba(0,0,0,.13)}#interests .favorites-grid{width:100%;max-width:none}#communication .section-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}#communication .section-photo-grid .media-slot,#communication .section-photo-grid .media-slot.wide{aspect-ratio:4/3;min-height:0}#public-engagement .equal-outreach-photos{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}#public-engagement .equal-outreach-photos>.media-slot{aspect-ratio:4/3;min-height:0}
-.star-visual { transform-box:fill-box; transform-origin:center; animation:home-star-spin 76s linear infinite; }
+.star-visual { transform-box:fill-box; transform-origin:center; animation:home-star-spin 38s linear infinite; }
 @keyframes home-star-spin { to { rotate:360deg; } }
 .zoomable-image{cursor:zoom-in}.zoomable-image:focus-visible{outline:2px solid var(--blue-light);outline-offset:4px}body.image-lightbox-open{overflow:hidden}.image-lightbox[hidden]{display:none}.image-lightbox{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:clamp(18px,4vw,54px);background:rgba(2,4,11,.92);backdrop-filter:blur(12px)}.image-lightbox figure{margin:0;max-width:min(94vw,1500px);max-height:90vh;display:grid;justify-items:center;gap:12px}.image-lightbox img{display:block;max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;border:1px solid rgba(117,220,234,.22);box-shadow:0 28px 90px rgba(0,0,0,.58)}.image-lightbox figcaption{color:var(--muted);font:400 .72rem/1.45 var(--mono);letter-spacing:.04em;text-align:center}.image-lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid rgba(117,220,234,.26);border-radius:50%;background:rgba(9,13,27,.72);color:var(--ink);font:300 2rem/1 var(--sans);cursor:pointer}
 .atmosphere-scene { shape-rendering:geometricPrecision; }
-.atmosphere-scene .atmo-stellar-disc { opacity:.65; filter:drop-shadow(0 0 27px rgba(73,215,230,.32)); }
+.atmosphere-scene .atmo-stellar-disc { filter:drop-shadow(0 0 22px rgba(91,227,242,.62)); }
 .atmo-contrast { fill:none; stroke:#c1f5f4; stroke-width:5; stroke-linecap:round; }
 .atmo-star-feature { transform-box:view-box; transform-origin:108px 260px; animation:atmo-surface-cross 36s linear infinite; }
 .atmo-star-feature.a { animation-delay:-15s; }
@@ -640,7 +644,11 @@ html[data-motion="reduced"] .motion-hint { opacity:0; visibility:hidden; transfo
 }
 #dynamics-dipole-half { animation:magneticFlow 24s linear infinite; }
 #dynamics-dipole-half path:nth-child(n+4) { opacity:.62; }
-.dynamics-scene .dynamics-drifter{fill:rgba(126,170,201,.24);filter:drop-shadow(0 0 6px rgba(90,170,210,.12))}.dynamics-scene .drift-a{animation:dynamicsDrift 96s linear infinite}.dynamics-scene .drift-b{animation:dynamicsDrift 128s linear -37s infinite}.dynamics-scene .drift-c{animation:dynamicsDrift 112s linear -61s infinite}@keyframes magneticFlow{to{stroke-dashoffset:-64}}
+.dynamics-scene .dynamics-drifter { fill:rgba(141,114,203,.58); filter:drop-shadow(0 0 4px rgba(147,110,225,.16)); }
+.dynamics-scene .drift-a { animation:dynamicsDrift 345s linear -31s infinite; }
+.dynamics-scene .drift-b { fill:rgba(96,171,123,.54); filter:drop-shadow(0 0 4px rgba(95,171,121,.14)); animation:dynamicsDrift 415s linear -151s infinite; }
+.dynamics-scene .drift-c { animation:dynamicsDrift 380s linear -210s infinite; }
+@keyframes magneticFlow { to { stroke-dashoffset:-64; } }
 @keyframes dynamicsDrift{from{transform:translateX(0)}to{transform:translateX(-1320px)}}
 .dynamics-scene { shape-rendering:geometricPrecision; }
 .dynamics-scene .dynamics-star { fill:url(#dynamics-photosphere); }
