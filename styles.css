@@ -150,11 +150,14 @@ main, [data-site-footer] { position: relative; z-index: 2; }
 .hero-metric small { color: var(--faint); font: 300 .58rem/1.3 var(--mono); }
 .hero-metric:hover strong, .hero-metric:focus strong { color: var(--blue-light); }
 
-.progress-meter { margin: 0; padding: 34px 0 42px; border-block: 1px solid var(--line); background: rgba(5,7,17,.3); }
+.progress-meter { margin: 0; border-block: 1px solid var(--line); background: rgba(5,7,17,.3); }
+.progress-link { display:block; padding:34px 0 42px; transition:background-color .2s; }
+.progress-link:hover,.progress-link:focus-visible { background-color:rgba(20,177,201,.045); }
+.progress-link:focus-visible { outline:2px solid var(--blue-light); outline-offset:-4px; }
 .progress-heading { padding: 0 4.5vw; }
 .progress-heading .eyebrow { margin: 0; }
-.progress-heading a { color:inherit; transition:color .2s,text-shadow .2s; }
-.progress-heading a:hover,.progress-heading a:focus-visible { color:var(--blue-light); text-shadow:0 0 7px rgba(20,177,201,.28); }
+.progress-heading .eyebrow { transition:color .2s,text-shadow .2s; }
+.progress-link:hover .eyebrow,.progress-link:focus-visible .eyebrow { color:var(--blue-light); text-shadow:0 0 7px rgba(20,177,201,.28); }
 .progress-scroll { position: relative; margin-top: 20px; padding:14px 4.5vw 0 3vw; overflow: hidden; }
 .progress-track { --done: 40.9%; position: relative; width: 100%; display: grid; grid-template-columns: repeat(11,minmax(0,1fr)); margin: 0; padding: 0; list-style: none; }
 .progress-track::before { content: ""; position: absolute; }
@@ -211,7 +214,8 @@ main, [data-site-footer] { position: relative; z-index: 2; }
 .disk-scene .disk-flow-arcs ellipse { fill:none; stroke:#ffc09a; stroke-width:3.4; stroke-linecap:round; stroke-dasharray:38 510; filter:drop-shadow(0 0 5px rgba(255,121,76,.86)); transform-origin:650px 260px; animation:disk-ring-flow linear infinite; }
 .disk-scene .disk-flow-arcs .flow-outer { animation-duration:38s; }
 .disk-scene .disk-flow-arcs .flow-middle { animation-duration:25s; }
-.disk-scene .disk-flow-arcs .flow-inner { animation-duration:14s; }
+.disk-scene .disk-flow-arcs .flow-inner { stroke-dasharray:9 91; animation:disk-inner-ring-flow 14s linear infinite; }
+@keyframes disk-inner-ring-flow { to { stroke-dashoffset:-100; } }
 .disk-scene .disk-star-volume { fill:#74e6ef; stroke:none; filter:drop-shadow(0 0 8px rgba(186,251,255,.84)) drop-shadow(0 0 18px rgba(20,177,201,.72)); }
 .disk-scene .scene-protoplanet circle { fill:#f77a50; stroke:#ffd4aa; stroke-width:.8; filter:drop-shadow(0 0 4px rgba(255,107,74,.8)); }
 .disk-scene .scene-protoplanet.proto-close { opacity:.95; }
@@ -226,6 +230,15 @@ html.is-rescaling #starfield { opacity:.18; }
 html.is-rescaling .field-scene *,html.is-rescaling .stellar-system *,html.is-rescaling .science-mark * { animation-play-state:paused !important; filter:none !important; }
 .page-hero .lede { margin-bottom: 0; }
 .page-hero-grid { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+.research-detail-page .page-hero-grid { align-items:start; }
+@media (min-width:981px) {
+  .research-detail-page .page-hero { padding-bottom:56px; }
+  .research-detail-page .mode-panel { margin-top:clamp(267px,24vw,345px); margin-inline-end:22px; }
+  .research-detail-page .field-scene { top:clamp(240px,35vh,285px); }
+}
+@media (max-width:980px) {
+  .research-detail-page .page-hero-grid { row-gap:62px; }
+}
 .research-overview-hero { align-items:start; }
 .research-overview-hero .mode-panel { margin-top:64px; }
 .page-section { padding: 110px 8vw; content-visibility: auto; contain-intrinsic-size: auto 820px; }
@@ -520,7 +533,7 @@ html[data-research-mode="scientific"] [data-mode-copy="scientific"] { display: b
   .stellar-system { width: min(86vw, 360px); }
   .system-axis { bottom: -7%; width:100%; }
   .hero-metrics { grid-template-columns:1fr; }.hero-metric,.hero-metric + .hero-metric { padding:13px 0; border-right:0; border-bottom:1px solid var(--line); }.hero-metric:last-child { border-bottom:0; }
-  .progress-meter { padding:30px 0 30px; }.progress-heading { padding-inline:6vw; }.progress-scroll { margin-top:30px; padding-right:6vw; padding-left:4vw; }
+  .progress-link { padding:30px 0; }.progress-heading { padding-inline:6vw; }.progress-scroll { margin-top:30px; padding-right:6vw; padding-left:4vw; }
   .progress-track li { min-height:166px; padding:28px 1px 0 0; font-size:.48rem; line-height:1.3; letter-spacing:0; }
   .progress-track li:nth-child(3n+2) { padding-top:68px; }
   .progress-track li:nth-child(3n) { padding-top:108px; }
@@ -629,7 +642,7 @@ html[data-motion="reduced"] .motion-hint { opacity:0; visibility:hidden; transfo
   68% { opacity:.22; }
   100% { transform:translateX(116px) scaleX(.65); opacity:0; }
 }
-.atmosphere-scene .atmo-planet-disc { fill:#184431; }
+.atmosphere-scene .atmo-planet-disc { fill:#193f52; }
 .atmo-wave-travel { animation:atmo-wave-travel 3.8s linear infinite; }
 @keyframes atmo-wave-travel { from { transform:translateX(-120px); } to { transform:translateX(0); } }
 .atmo-limb-wave { transform-box:view-box; transform-origin:684px 260px; animation:atmo-limb-travel 14s linear -3s infinite; }
@@ -641,27 +654,30 @@ html[data-motion="reduced"] .motion-hint { opacity:0; visibility:hidden; transfo
 @media (max-width:620px) {
   .atmosphere-scene { width:105%; right:-5%; top:54%; opacity:.32; }
   .dynamics-scene,.disk-scene,.technosignature-scene { width:110%; right:-5%; top:55%; opacity:.31; }
+  .research-detail-page .technosignature-scene { top:240px; }
 }
-#dynamics-dipole-half { animation:magneticFlow 24s linear infinite; }
+#dynamics-dipole-half,#dynamics-polar-fan { animation:magneticFlow 24s linear infinite; }
 #dynamics-dipole-half path:nth-child(n+4) { opacity:.62; }
 .dynamics-scene .dynamics-drifter { fill:rgba(141,114,203,.58); filter:drop-shadow(0 0 4px rgba(147,110,225,.16)); }
-.dynamics-scene .drift-a { animation:dynamicsDrift 345s linear -31s infinite; }
-.dynamics-scene .drift-b { fill:rgba(96,171,123,.54); filter:drop-shadow(0 0 4px rgba(95,171,121,.14)); animation:dynamicsDrift 415s linear -151s infinite; }
-.dynamics-scene .drift-c { animation:dynamicsDrift 380s linear -210s infinite; }
+.dynamics-scene .drift-a { animation:dynamicsDrift 345s linear -314s infinite reverse; }
+.dynamics-scene .drift-b { fill:rgba(96,171,123,.54); filter:drop-shadow(0 0 4px rgba(95,171,121,.14)); animation:dynamicsDrift 415s linear -264s infinite reverse; }
+.dynamics-scene .drift-c { animation:dynamicsDrift 380s linear -170s infinite reverse; }
 @keyframes magneticFlow { to { stroke-dashoffset:-64; } }
 @keyframes dynamicsDrift{from{transform:translateX(0)}to{transform:translateX(-1320px)}}
 .dynamics-scene { shape-rendering:geometricPrecision; }
 .dynamics-scene .dynamics-star { fill:url(#dynamics-photosphere); }
 .dynamics-scene .stellar-region { animation:stellar-region-lifetime var(--life) ease-in-out var(--age) infinite; }
+.dynamics-scene .stellar-spot { --peak-opacity:calc(var(--brightness) * .5); }
 @keyframes stellar-region-lifetime {
   0%,12%,93%,100% { opacity:0; }
-  34%,61% { opacity:var(--brightness); }
-  77% { opacity:calc(var(--brightness) * .44); }
+  34%,61% { opacity:var(--peak-opacity,var(--brightness)); }
+  77% { opacity:calc(var(--peak-opacity,var(--brightness)) * .44); }
 }
 .disk-scene .disk-rim-lines ellipse { fill:none; stroke:rgba(255,188,112,.29); stroke-width:1.15; }
 .disk-accretion-streams { fill:none; stroke:url(#disk-funnel-gold); stroke-linecap:round; }
 .disk-funnel-veils { stroke-width:5.5; opacity:.25; filter:drop-shadow(0 0 4px #ffae64); }
 .disk-funnel-threads { stroke-width:1.55; opacity:.78; }
+.disk-funnel-under .disk-funnel-threads { stroke-width:2.35; opacity:.94; }
 .disk-funnel-flow use { stroke:#fff0b8; stroke-width:2.1; stroke-dasharray:5 17 3 25; animation:disk-funnel-infall var(--flow-time) linear var(--flow-delay) infinite; }
 @keyframes disk-funnel-infall { to { stroke-dashoffset:-50; } }
 @media(max-width:680px){#communication .section-photo-grid,#public-engagement .equal-outreach-photos{grid-template-columns:minmax(0,1fr)}}

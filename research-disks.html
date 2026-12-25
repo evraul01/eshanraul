@@ -7,22 +7,98 @@
   <meta name="theme-color" content="#050711"><title>Protoplanetary Disk Chemistry | Eshan Raul</title>
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/research-disks.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224b"><script src="script.js?v=20261224b" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224c"><script src="script.js?v=20261224c" defer></script>
 </head>
 <body class="research-detail-page research-disks-page" data-page="research"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#project-overview">Overview</a><a href="#project-publications">Publications</a></nav>
 <main id="main-content">
   <section class="page-hero"><nav class="project-pager" aria-label="Research project navigation"><a href="research-dynamics.html"><span>← Previous</span> Dynamics</a><a class="project-overview" href="research.html">All research</a><a href="research-atmospheres.html"><span>Next →</span> Atmospheres</a></nav><svg class="field-scene disk-scene" viewBox="0 0 900 520" aria-hidden="true"><defs><filter id="disk-wide-glow" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="12"/></filter><filter id="disk-line-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="disk-front-half"><rect x="360" y="260" width="580" height="260"/></clipPath></defs>
       <g class="disk-plane" transform="rotate(-7 650 260)">
-        <!-- Lower funnels pass behind the ring bands. The mask keeps them from shining through the translucent SVG strokes. -->
         <defs>
           <radialGradient id="disk-funnel-gold" gradientUnits="userSpaceOnUse" cx="650" cy="260" r="83">
             <stop offset="0" stop-color="#fff1c7"/><stop offset=".46" stop-color="#ffdb9b"/><stop offset="1" stop-color="#ff9e58" stop-opacity=".55"/>
           </radialGradient>
-          <path id="disk-funnel-upper-left" pathLength="100" d="M587 282C580 260 585 231 598 229C616 226 623 239 638 245"/>
-          <path id="disk-funnel-upper-right" pathLength="100" d="M712 238C714 224 704 211 693 214C677 218 669 234 660 243"/>
-          <path id="disk-funnel-lower-left" pathLength="100" d="M593 284C607 286 619 277 639 275"/>
-          <path id="disk-funnel-lower-right" pathLength="100" d="M706 284C692 288 677 282 661 275"/>
+          <!-- The funnel feet travel around the same projected ellipse as the inner ring. -->
+          <path id="disk-funnel-upper-left" pathLength="100" d="M581.9 279C586.7 242 625.9 218.9 640.9 243.9">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite" values="
+              M581.9 279C586.7 242 625.9 218.9 640.9 243.9;
+              M568.2 262.3C573.9 225.3 621.1 219.9 639 244.9;
+              M576.4 245C581.5 212 624 219.1 640.1 244.1;
+              M604.3 231.8C607.5 212 633.8 218.3 643.9 243.3;
+              M644.4 226.1C644.8 212 648 218 649.3 243;
+              M686.1 229.5C683.6 212 662.8 218.2 654.8 243.2;
+              M718.1 241C713.3 212 674.1 218.9 659.1 243.9;
+              M731.8 257.7C726.1 220.7 678.9 219.9 661 244.9;
+              M723.6 275C718.5 238 676 219.1 659.9 244.1;
+              M695.7 288.2C692.5 251.2 666.2 218.3 656.1 243.3;
+              M655.6 293.9C655.2 256.9 652 218 650.7 243;
+              M613.9 290.5C616.4 253.5 637.2 218.2 645.2 243.2;
+              M581.9 279C586.7 242 625.9 218.9 640.9 243.9"/>
+          </path>
+          <path id="disk-funnel-upper-center" pathLength="100" d="M644.9 226.1C645.2 212 648.2 218 649.3 243">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite" values="
+              M644.9 226.1C645.2 212 648.2 218 649.3 243;
+              M686.5 229.6C683.9 212 662.9 218.2 654.9 243.2;
+              M718.3 241.2C713.5 212 674.2 218.9 659.2 243.9;
+              M731.8 257.9C726.1 220.9 678.9 219.9 661 244.9;
+              M723.4 275.1C718.3 238.1 676 219.1 659.9 244.1;
+              M695.3 288.3C692.2 251.3 666 218.3 656.1 243.3;
+              M655.1 293.9C654.8 256.9 651.8 218 650.7 243;
+              M613.5 290.4C616.1 253.4 637.1 218.2 645.1 243.2;
+              M581.7 278.8C586.5 241.8 625.8 218.9 640.8 243.9;
+              M568.2 262.1C573.9 225.1 621.1 219.9 639 244.9;
+              M576.6 244.9C581.7 212 624 219.1 640.1 244.1;
+              M604.7 231.7C607.8 212 634 218.3 643.9 243.3;
+              M644.9 226.1C645.2 212 648.2 218 649.3 243"/>
+          </path>
+          <path id="disk-funnel-upper-right" pathLength="100" d="M716.1 239.9C711.5 212 673.4 218.8 658.9 243.8">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite" values="
+              M716.1 239.9C711.5 212 673.4 218.8 658.9 243.8;
+              M731.5 256.3C725.8 219.3 678.8 219.8 660.9 244.8;
+              M725.1 273.7C719.8 236.7 676.5 219.2 660.1 244.2;
+              M698.5 287.4C695.1 250.4 667.2 218.4 656.5 243.4;
+              M659 293.8C658.3 256.8 653.2 218 651.2 243;
+              M617 291.1C619.3 254.1 638.3 218.2 645.6 243.2;
+              M583.9 280.1C588.5 243.1 626.6 218.8 641.1 243.8;
+              M568.5 263.7C574.2 226.7 621.2 219.8 639.1 244.8;
+              M574.9 246.3C580.2 212 623.5 219.2 639.9 244.2;
+              M601.5 232.6C604.9 212 632.8 218.4 643.5 243.4;
+              M641 226.2C641.7 212 646.8 218 648.8 243;
+              M683 228.9C680.7 212 661.7 218.2 654.4 243.2;
+              M716.1 239.9C711.5 212 673.4 218.8 658.9 243.8"/>
+          </path>
+          <path id="disk-funnel-lower-left" pathLength="100" d="M569.1 265.5C601.5 272.8 627.1 279.3 639.1 275.3">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite" values="
+              M569.1 265.5C601.5 272.8 627.1 279.3 639.1 275.3;
+              M573.3 248C604 260 628.4 279.7 639.7 275.7;
+              M598.1 233.7C618.9 245.7 635.3 280.5 643 276.5;
+              M636.8 226.4C642.1 238.4 646.2 281 648.2 277;
+              M679 228.2C667.4 240.2 658.2 280.9 653.9 276.9;
+              M713.5 238.5C688.1 250.5 667.9 280.3 658.5 276.3;
+              M730.9 254.5C698.5 266.5 672.9 279.3 660.9 275.3;
+              M726.7 272C696 275 671.6 279.7 660.3 275.7;
+              M701.9 286.3C681.1 279.7 664.7 280.5 657 276.5;
+              M663.2 293.6C657.9 282.1 653.8 281 651.8 277;
+              M621 291.8C632.6 281.5 641.8 280.9 646.1 276.9;
+              M586.5 281.5C611.9 278.1 632.1 280.3 641.5 276.3;
+              M569.1 265.5C601.5 272.8 627.1 279.3 639.1 275.3"/>
+          </path>
+          <path id="disk-funnel-lower-right" pathLength="100" d="M731.7 262.7C699 271.9 673.1 279.2 661 275.2">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite" values="
+              M731.7 262.7C699 271.9 673.1 279.2 661 275.2;
+              M717.5 279.3C690.5 277.4 669.1 280.1 659.1 276.1;
+              M685.2 290.7C671.1 281.1 659.9 280.8 654.7 276.8;
+              M643.4 293.9C646 282.2 648.1 281 649.1 277;
+              M603.5 288C622.1 280.2 637 280.6 643.8 276.6;
+              M575.9 274.6C605.5 275.8 629.2 279.9 640.1 275.9;
+              M568.3 257.3C601 269.3 626.9 279.2 639 275.2;
+              M582.5 240.7C609.5 252.7 630.9 280.1 640.9 276.1;
+              M614.8 229.3C628.9 241.3 640.1 280.8 645.3 276.8;
+              M656.6 226.1C654 238.1 651.9 281 650.9 277;
+              M696.5 232C677.9 244 663 280.6 656.2 276.6;
+              M724.1 245.4C694.5 257.4 670.8 279.9 659.9 275.9;
+              M731.7 262.7C699 271.9 673.1 279.2 661 275.2"/>
+          </path>
           <mask id="disk-funnel-ring-occlusion" maskUnits="userSpaceOnUse" x="360" y="115" width="580" height="290">
             <rect x="360" y="115" width="580" height="290" fill="white"/>
             <g fill="none" stroke="black">
@@ -32,7 +108,7 @@
             </g>
           </mask>
         </defs>
-        <g class="disk-accretion-streams" mask="url(#disk-funnel-ring-occlusion)">
+        <g class="disk-accretion-streams disk-funnel-under" mask="url(#disk-funnel-ring-occlusion)">
           <g class="disk-funnel-veils">
             <use href="#disk-funnel-lower-left"/>
             <use href="#disk-funnel-lower-right"/>
@@ -46,18 +122,21 @@
             <use href="#disk-funnel-lower-right" style="--flow-time:4.8s;--flow-delay:-4.1s"/>
           </g>
         </g>
-        <g class="disk-halo" filter="url(#disk-wide-glow)"><ellipse cx="650" cy="260" rx="250" ry="104"/><ellipse cx="650" cy="260" rx="153" ry="64"/><ellipse cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-bands" filter="url(#disk-line-glow)"><ellipse class="disk-band outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="disk-band middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="disk-band inner" cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-rim-lines"><ellipse class="rim-outer" cx="650" cy="260" rx="262" ry="100"/><ellipse class="rim-middle" cx="650" cy="260" rx="161" ry="60"/><ellipse class="rim-inner" cx="650" cy="260" rx="90" ry="31"/></g><g class="disk-flow-arcs"><ellipse class="flow-outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="flow-middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="flow-inner" cx="650" cy="260" rx="82" ry="34"/></g>
+        <g class="disk-halo" filter="url(#disk-wide-glow)"><ellipse cx="650" cy="260" rx="250" ry="104"/><ellipse cx="650" cy="260" rx="153" ry="64"/><ellipse cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-bands" filter="url(#disk-line-glow)"><ellipse class="disk-band outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="disk-band middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="disk-band inner" cx="650" cy="260" rx="82" ry="34"/></g><g class="disk-rim-lines"><ellipse class="rim-outer" cx="650" cy="260" rx="262" ry="100"/><ellipse class="rim-middle" cx="650" cy="260" rx="161" ry="60"/><ellipse class="rim-inner" cx="650" cy="260" rx="90" ry="31"/></g><g class="disk-flow-arcs"><ellipse class="flow-outer" cx="650" cy="260" rx="250" ry="104"/><ellipse class="flow-middle" cx="650" cy="260" rx="153" ry="64"/><ellipse class="flow-inner" pathLength="100" cx="650" cy="260" rx="82" ry="34"/></g>
         <g class="disk-accretion-streams">
           <g class="disk-funnel-veils">
             <use href="#disk-funnel-upper-left"/>
+            <use href="#disk-funnel-upper-center"/>
             <use href="#disk-funnel-upper-right"/>
           </g>
           <g class="disk-funnel-threads">
             <use href="#disk-funnel-upper-left"/>
+            <use href="#disk-funnel-upper-center"/>
             <use href="#disk-funnel-upper-right"/>
           </g>
           <g class="disk-funnel-flow">
             <use href="#disk-funnel-upper-left" style="--flow-time:4.9s;--flow-delay:-1.3s"/>
+            <use href="#disk-funnel-upper-center" style="--flow-time:5.7s;--flow-delay:-3.8s"/>
             <use href="#disk-funnel-upper-right" style="--flow-time:4.6s;--flow-delay:-3.1s"/>
           </g>
         </g>

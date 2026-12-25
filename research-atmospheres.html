@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#050711"><title>Exoplanet Atmospheres | Eshan Raul</title>
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/research-atmospheres.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224b"><script src="script.js?v=20261224b" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224c"><script src="script.js?v=20261224c" defer></script>
 </head>
 <body class="research-detail-page research-atmospheres-page" data-page="research"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#project-overview">Overview</a><a href="#project-publications">Publications</a></nav>
@@ -26,32 +26,17 @@
           <stop offset="0" stop-color="#b5e8f3"/><stop offset=".81" stop-color="#b5e8f3"/><stop offset="1" stop-color="#b5e8f3" stop-opacity=".1"/>
         </linearGradient>
         <linearGradient id="atmo-filtered-light" gradientUnits="userSpaceOnUse" x1="0" x2="900">
-          <stop offset="0" stop-color="#b5e8f3"/><stop offset=".714" stop-color="#b5e8f3"/><stop offset=".784" stop-color="#b3edb6"/>
-          <stop offset=".81" stop-color="#b3edb6"/><stop offset="1" stop-color="#b3edb6" stop-opacity=".1"/>
+          <stop offset="0" stop-color="#b5e8f3"/><stop offset=".714" stop-color="#b5e8f3"/><stop offset=".784" stop-color="#65dc8a"/>
+          <stop offset=".81" stop-color="#65dc8a"/><stop offset="1" stop-color="#65dc8a" stop-opacity=".1"/>
         </linearGradient>
         <linearGradient id="atmo-blocked-light" gradientUnits="userSpaceOnUse" x1="630" x2="649">
           <stop offset="0" stop-color="#b5e8f3"/><stop offset=".52" stop-color="#b5e8f3" stop-opacity=".58"/><stop offset="1" stop-color="#b5e8f3" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="atmo-blocked-off-axis" href="#atmo-blocked-light" x1="638" x2="656"/>
         <clipPath id="atmo-star-clip"><circle cx="108" cy="260" r="143"/></clipPath>
+        <!-- Use the same limb as the stellar disc so even the wavering outer beams meet it exactly. -->
         <clipPath id="atmo-beam-launches">
-          <rect x="147.16" y="119.5" width="752.84" height="11"/>
-          <rect x="172.94" y="131.5" width="727.06" height="11"/>
-          <rect x="196.73" y="146.5" width="703.27" height="11"/>
-          <rect x="215.72" y="166.5" width="684.28" height="11"/>
-          <rect x="227.7" y="184.5" width="672.3" height="11"/>
-          <rect x="236.21" y="202.5" width="663.79" height="11"/>
-          <rect x="241.39" y="218.5" width="658.61" height="11"/>
-          <rect x="244.86" y="236.5" width="655.14" height="11"/>
-          <rect x="246" y="254.5" width="654" height="11"/>
-          <rect x="244.86" y="272.5" width="655.14" height="11"/>
-          <rect x="241.39" y="290.5" width="658.61" height="11"/>
-          <rect x="236.21" y="306.5" width="663.79" height="11"/>
-          <rect x="227.7" y="324.5" width="672.3" height="11"/>
-          <rect x="215.72" y="342.5" width="684.28" height="11"/>
-          <rect x="196.73" y="362.5" width="703.27" height="11"/>
-          <rect x="172.94" y="377.5" width="727.06" height="11"/>
-          <rect x="147.16" y="389.5" width="752.84" height="11"/>
+          <path d="M108 117A143 143 0 0 1 108 403V520H900V0H108Z"/>
         </clipPath>
         <path id="atmo-wave-cycle" d="M0 0 c10 .37 20 .65 30 .65 c10 0 20-.28 30-.65 c10-.37 20-.65 30-.65 c10 0 20 .28 30 .65"/>
         <g id="atmo-wave">

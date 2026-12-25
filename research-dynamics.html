@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#050711"><title>Exoplanet Dynamics | Eshan Raul</title>
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/research-dynamics.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224b"><script src="script.js?v=20261224b" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224c"><script src="script.js?v=20261224c" defer></script>
 </head>
 <body class="research-detail-page research-dynamics-page" data-page="research"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#project-overview">Overview</a><a href="#project-publications">Publications</a></nav>
@@ -41,10 +41,20 @@
         </g>
       </defs>
       <g class="dynamics-background-planets"><circle class="dynamics-drifter drift-a" cx="1010" cy="138" r="7"/><circle class="dynamics-drifter drift-b" cx="1120" cy="354" r="11"/><circle class="dynamics-drifter drift-c" cx="980" cy="430" r="4.5"/></g>
-      <g transform="rotate(-26 605 260)"><ellipse class="scene-orbit" cx="605" cy="260" rx="250" ry="78"/><circle class="scene-hot" r="21"><animateMotion dur="9s" calcMode="paced" repeatCount="indefinite" path="M855 260A250 78 0 1 1 355 260A250 78 0 1 1 855 260"/></circle></g>
+      <g transform="rotate(-26 605 260)"><ellipse class="scene-orbit" cx="605" cy="260" rx="250" ry="78"/><circle class="scene-hot" r="21"><animateMotion dur="9s" calcMode="paced" repeatCount="indefinite" path="M855 260A250 78 0 1 0 355 260A250 78 0 1 0 855 260"/></circle></g>
       <!-- Idealized dipole, r = L sin²(theta), mirrored around the magnetic axis. -->
       <g class="scene-magnetic-field" transform="translate(605 260) rotate(-3.84)">
         <defs>
+          <linearGradient id="dynamics-polar-fade" gradientUnits="userSpaceOnUse" x1="0" y1="-54" x2="0" y2="-258">
+            <stop stop-color="#8ddcff" stop-opacity=".67"/>
+            <stop offset=".49" stop-color="#8ddcff" stop-opacity=".44"/>
+            <stop offset="1" stop-color="#8ddcff" stop-opacity="0"/>
+          </linearGradient>
+          <g id="dynamics-polar-fan" fill="none" stroke="url(#dynamics-polar-fade)" stroke-width="1.55" stroke-dasharray="3.5 4.5">
+            <path d="M7 -53.5C8 -99 14 -173 27 -260"/>
+            <path d="M15 -51.8C21 -104 48 -185 81 -260"/>
+            <path d="M22 -49.3C33 -104 78 -179 147 -260"/>
+          </g>
           <g id="dynamics-dipole-half" fill="none" stroke="#7ed3ff" stroke-opacity=".66" stroke-width="1.65" stroke-dasharray="3.5 4.5">
             <path d="M45.52 -29.05C48.82 -28.73 52.07 -28.02 55.13 -26.93C58.19 -25.84 61.06 -24.37 63.62 -22.57C66.19 -20.76 68.44 -18.63 70.29 -16.25C72.13 -13.88 73.57 -11.26 74.54 -8.51C75.51 -5.76 76 -2.88 76 0C76 2.88 75.51 5.76 74.54 8.51C73.57 11.26 72.13 13.88 70.29 16.25C68.44 18.63 66.19 20.76 63.62 22.57C61.06 24.37 58.19 25.84 55.13 26.93C52.07 28.02 48.82 28.73 45.52 29.05"/>
             <path d="M39.68 -36.62C45.14 -38.01 50.92 -38.67 56.65 -38.45C62.38 -38.23 68.06 -37.12 73.3 -35.16C78.54 -33.19 83.34 -30.36 87.34 -26.84C91.34 -23.32 94.54 -19.11 96.71 -14.52C98.87 -9.94 100 -4.97 100 0C100 4.97 98.87 9.94 96.71 14.52C94.54 19.11 91.34 23.32 87.34 26.84C83.34 30.36 78.54 33.19 73.3 35.16C68.06 37.12 62.38 38.23 56.65 38.45C50.92 38.67 45.14 38.01 39.68 36.62"/>
@@ -55,6 +65,10 @@
         </defs>
         <use href="#dynamics-dipole-half"/>
         <use href="#dynamics-dipole-half" transform="scale(-1 1)"/>
+        <use href="#dynamics-polar-fan"/>
+        <use href="#dynamics-polar-fan" transform="scale(-1 1)"/>
+        <use href="#dynamics-polar-fan" transform="scale(1 -1)"/>
+        <use href="#dynamics-polar-fan" transform="scale(-1 -1)"/>
       </g>
       <path class="scene-obliquity-arc" d="M574 188.7Q586.2 182.4 598.5 177"/><line class="scene-reference" x1="551" y1="265" x2="659" y2="255"/><line class="scene-spin-axis" x1="596" y1="126" x2="614" y2="394"/><line class="scene-orbit-axis" x1="546.3" y1="139.6" x2="663.7" y2="380.4"/>
       <circle class="scene-star dynamics-star" cx="605" cy="260" r="54"/>
