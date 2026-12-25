@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#050711"><title>Exoplanet Dynamics | Eshan Raul</title>
   <link rel="canonical" href="https://evraul01.github.io/eshanraul/research-dynamics.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='11' fill='%2314b1c9'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='10' fill='none' stroke='%2375dcea' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261221b"><script src="script.js?v=20261221b" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261224a"><script src="script.js?v=20261224a" defer></script>
 </head>
 <body class="research-detail-page research-dynamics-page" data-page="research"><canvas id="starfield" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div><div data-site-header></div>
 <nav class="section-toc" aria-label="On this page"><a href="#project-overview">Overview</a><a href="#project-publications">Publications</a></nav>
@@ -42,116 +42,186 @@
       </defs>
       <g class="dynamics-background-planets"><circle class="dynamics-drifter drift-a" cx="1010" cy="138" r="7"/><circle class="dynamics-drifter drift-b" cx="1120" cy="354" r="11"/><circle class="dynamics-drifter drift-c" cx="980" cy="430" r="4.5"/></g>
       <g transform="rotate(-26 605 260)"><ellipse class="scene-orbit" cx="605" cy="260" rx="250" ry="78"/><circle class="scene-hot" r="21"><animateMotion dur="9s" calcMode="paced" repeatCount="indefinite" path="M855 260A250 78 0 1 1 355 260A250 78 0 1 1 855 260"/></circle></g>
-      <g class="scene-magnetic-field"><path d="M596 207C520 142 492 245 580 288"/><path d="M614 207C690 142 718 245 630 288"/><path d="M591 214C470 126 444 281 574 309"/><path d="M619 214C740 126 766 281 636 309"/></g>
+      <!-- Idealized dipole, r = L sin²(theta), mirrored around the magnetic axis. -->
+      <g class="scene-magnetic-field" transform="translate(605 260) rotate(-3.84)">
+        <defs>
+          <g id="dynamics-dipole-half" fill="none" stroke="#7ed3ff" stroke-opacity=".66" stroke-width="1.65" stroke-dasharray="3.5 4.5">
+            <path d="M45.52 -29.05C48.82 -28.73 52.07 -28.02 55.13 -26.93C58.19 -25.84 61.06 -24.37 63.62 -22.57C66.19 -20.76 68.44 -18.63 70.29 -16.25C72.13 -13.88 73.57 -11.26 74.54 -8.51C75.51 -5.76 76 -2.88 76 0C76 2.88 75.51 5.76 74.54 8.51C73.57 11.26 72.13 13.88 70.29 16.25C68.44 18.63 66.19 20.76 63.62 22.57C61.06 24.37 58.19 25.84 55.13 26.93C52.07 28.02 48.82 28.73 45.52 29.05"/>
+            <path d="M39.68 -36.62C45.14 -38.01 50.92 -38.67 56.65 -38.45C62.38 -38.23 68.06 -37.12 73.3 -35.16C78.54 -33.19 83.34 -30.36 87.34 -26.84C91.34 -23.32 94.54 -19.11 96.71 -14.52C98.87 -9.94 100 -4.97 100 0C100 4.97 98.87 9.94 96.71 14.52C94.54 19.11 91.34 23.32 87.34 26.84C83.34 30.36 78.54 33.19 73.3 35.16C68.06 37.12 62.38 38.23 56.65 38.45C50.92 38.67 45.14 38.01 39.68 36.62"/>
+            <path d="M34.54 -41.51C41.82 -45.32 50.13 -48.24 58.84 -49.71C67.56 -51.18 76.67 -51.2 85.37 -49.57C94.06 -47.95 102.32 -44.68 109.33 -40C116.34 -35.32 122.1 -29.23 126.02 -22.33C129.93 -15.42 132 -7.72 132 0C132 7.72 129.93 15.42 126.02 22.33C122.1 29.23 116.34 35.32 109.33 40C102.32 44.68 94.06 47.95 85.37 49.57C76.67 51.2 67.56 51.18 58.84 49.71C50.13 48.24 41.82 45.32 34.54 41.51"/>
+            <path d="M30.08 -44.84C38.87 -51.61 49.71 -57.62 61.79 -61.61C73.86 -65.6 87.14 -67.55 100.24 -66.82C113.34 -66.09 126.21 -62.68 137.34 -56.77C148.46 -50.86 157.81 -42.48 164.2 -32.6C170.59 -22.72 174 -11.37 174 0C174 11.37 170.59 22.72 164.2 32.6C157.81 42.48 148.46 50.86 137.34 56.77C126.21 62.68 113.34 66.09 100.24 66.82C87.14 67.55 73.86 65.6 61.79 61.61C49.71 57.62 38.87 51.61 30.08 44.84"/>
+            <path d="M26.4 -47.11C36.38 -57.13 49.68 -66.89 65.4 -74.16C81.12 -81.42 99.24 -86.13 117.66 -86.88C136.07 -87.63 154.74 -84.41 171.12 -77.24C187.49 -70.08 201.52 -58.99 211.16 -45.45C220.79 -31.91 226 -15.97 226 0C226 15.97 220.79 31.91 211.16 45.45C201.52 58.99 187.49 70.08 171.12 77.24C154.74 84.41 136.07 87.63 117.66 86.88C99.24 86.13 81.12 81.42 65.4 74.16C49.68 66.89 36.38 57.13 26.4 47.11"/>
+          </g>
+        </defs>
+        <use href="#dynamics-dipole-half"/>
+        <use href="#dynamics-dipole-half" transform="scale(-1 1)"/>
+      </g>
       <path class="scene-obliquity-arc" d="M574 188.7Q586.2 182.4 598.5 177"/><line class="scene-reference" x1="551" y1="265" x2="659" y2="255"/><line class="scene-spin-axis" x1="596" y1="126" x2="614" y2="394"/><line class="scene-orbit-axis" x1="546.3" y1="139.6" x2="663.7" y2="380.4"/>
       <circle class="scene-star dynamics-star" cx="605" cy="260" r="54"/>
       <circle cx="605" cy="260" r="53.5" fill="url(#dynamics-granulation)" opacity=".42"/>
-      <!-- A shared rotation carries active regions across the visible hemisphere.
-           Each region also grows and fades independently, over its own lifetime. -->
-      <g clip-path="url(#dynamics-star-clip)">
+      <!-- Staggered longitudes, latitudes, and lifetimes on a slowly rotating photosphere. -->
+      <g clip-path="url(#dynamics-star-clip)" transform="rotate(-3.84 605 260)">
         <g>
-          <animateMotion path="M556.34 220.26L653.66 213.74"
-            dur="22s" begin="-0s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:31s;--age:-7s;--brightness:0.68">
-            <use href="#dynamics-facula-cluster" transform="scale(1.08)"/>
-          </g>
+          <animateMotion path="M562.67 218.32H647.33" dur="108s" begin="-2.42s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(16.41) scale(0.54)" style="--life:11.00s;--age:-9.56s;--brightness:0.81"/>
         </g>
         <g>
-          <animateMotion path="M550.63 225.64L659.37 218.36"
-            dur="22s" begin="-1s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:39s;--age:-11s;--brightness:0.85">
-            <use href="#dynamics-spot-cluster" transform="scale(0.83)"/>
-          </g>
+          <animateMotion path="M560.12 220.56H649.88" dur="108s" begin="-44.1s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-12.59) scale(0.5)" style="--life:12.19s;--age:-7.62s;--brightness:0.81"/>
         </g>
         <g>
-          <animateMotion path="M540.63 240.31L669.37 231.69"
-            dur="22s" begin="-10s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:29s;--age:-23s;--brightness:0.88">
-            <use href="#dynamics-spot-cluster" transform="scale(0.95)"/>
-          </g>
+          <animateMotion path="M556.39 224.41H653.61" dur="108s" begin="-88.74s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(32.5) scale(0.51)" style="--life:13.38s;--age:-8s;--brightness:0.85"/>
         </g>
         <g>
-          <animateMotion path="M542.83 236.17L667.17 227.83"
-            dur="22s" begin="-11s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:45s;--age:-14s;--brightness:0.93">
-            <use href="#dynamics-facula-cluster" transform="scale(1.15)"/>
-          </g>
+          <animateMotion path="M553.24 228.36H656.76" dur="108s" begin="-26.37s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(0.11) scale(0.54)" style="--life:14.57s;--age:-3.2s;--brightness:0.97"/>
         </g>
         <g>
-          <animateMotion path="M537.13 249.55L672.87 240.45"
-            dur="22s" begin="-4.3s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:33s;--age:-26s;--brightness:0.65">
-            <use href="#dynamics-facula-cluster" transform="scale(0.68)"/>
-          </g>
+          <animateMotion path="M551.08 231.59H658.92" dur="108s" begin="-68.43s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(29.74) scale(0.62)" style="--life:15.00s;--age:-10.5s;--brightness:0.88"/>
         </g>
         <g>
-          <animateMotion path="M535.04 262.69L674.96 253.31"
-            dur="22s" begin="-7.2s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:42s;--age:-19s;--brightness:0.98">
-            <use href="#dynamics-spot-cluster" transform="scale(1.15)"/>
-          </g>
+          <animateMotion path="M549.71 233.93H660.29" dur="108s" begin="-4.78s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(20.98) scale(0.39)" style="--life:16.19s;--age:-8.89s;--brightness:0.93"/>
         </g>
         <g>
-          <animateMotion path="M535.46 257.66L674.54 248.34"
-            dur="22s" begin="-6.8s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:36s;--age:-17s;--brightness:1">
-            <use href="#dynamics-facula-cluster" transform="scale(1.15)"/>
-          </g>
+          <animateMotion path="M547.79 237.76H662.21" dur="108s" begin="-48.56s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-11.16) scale(0.63)" style="--life:17.38s;--age:-6.18s;--brightness:0.75"/>
         </g>
         <g>
-          <animateMotion path="M535.76 273.64L674.24 264.36"
-            dur="22s" begin="-13.3s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:47s;--age:-10s;--brightness:0.78">
-            <use href="#dynamics-facula-cluster" transform="scale(1.13)"/>
-          </g>
+          <animateMotion path="M546.63 240.54H663.37" dur="108s" begin="-93.37s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(-4.13) scale(0.64)" style="--life:18.57s;--age:-6.08s;--brightness:0.8"/>
         </g>
         <g>
-          <animateMotion path="M537.13 279.55L672.87 270.45"
-            dur="22s" begin="-14s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:32s;--age:-5s;--brightness:0.94">
-            <use href="#dynamics-spot-cluster" transform="scale(0.92)"/>
-          </g>
+          <animateMotion path="M545.75 242.98H664.25" dur="108s" begin="-29.71s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-33.53) scale(0.59)" style="--life:19.00s;--age:-3.95s;--brightness:0.75"/>
         </g>
         <g>
-          <animateMotion path="M543.45 293.12L666.55 284.88"
-            dur="22s" begin="-1.3s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:35s;--age:-23s;--brightness:0.77">
-            <use href="#dynamics-spot-cluster" transform="scale(0.64)"/>
-          </g>
+          <animateMotion path="M544.51 247.34H665.49" dur="108s" begin="-74.4s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(17.24) scale(0.56)" style="--life:20.19s;--age:-6.92s;--brightness:0.79"/>
         </g>
         <g>
-          <animateMotion path="M540.63 288.31L669.37 279.69"
-            dur="22s" begin="-1.5s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:41s;--age:-15s;--brightness:0.82">
-            <use href="#dynamics-facula-cluster" transform="scale(0.95)"/>
-          </g>
+          <animateMotion path="M543.81 250.71H666.19" dur="108s" begin="-9.77s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(-32.39) scale(0.4)" style="--life:21.38s;--age:-9.05s;--brightness:0.82"/>
         </g>
         <g>
-          <animateMotion path="M553.86 304.43L656.14 297.57"
-            dur="22s" begin="-9.7s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:37s;--age:-28s;--brightness:0.7">
-            <use href="#dynamics-facula-cluster" transform="scale(0.82)"/>
-          </g>
+          <animateMotion path="M543.39 253.5H666.61" dur="108s" begin="-52.3s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-6.81) scale(0.4)" style="--life:22.57s;--age:-19.71s;--brightness:0.79"/>
         </g>
         <g>
-          <animateMotion path="M557.7 307.17L652.3 300.83"
-            dur="22s" begin="-10.9s" calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1"
-            keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
-          <g class="stellar-region" style="--life:49s;--age:-21s;--brightness:0.8">
-            <use href="#dynamics-spot-cluster" transform="scale(0.55)"/>
-          </g>
+          <animateMotion path="M543.14 256.16H666.86" dur="108s" begin="-97.15s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(-32.24) scale(0.53)" style="--life:23.00s;--age:-20.69s;--brightness:0.8"/>
+        </g>
+        <g>
+          <animateMotion path="M543.01 260.86H666.99" dur="108s" begin="-33.12s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-4.75) scale(0.41)" style="--life:24.19s;--age:-8.54s;--brightness:0.98"/>
+        </g>
+        <g>
+          <animateMotion path="M543.1 263.21H666.9" dur="108s" begin="-77.29s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(27.13) scale(0.48)" style="--life:25.38s;--age:-22.61s;--brightness:0.93"/>
+        </g>
+        <g>
+          <animateMotion path="M543.35 266.17H666.65" dur="108s" begin="-12.22s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(10.71) scale(0.59)" style="--life:26.57s;--age:-11.51s;--brightness:0.86"/>
+        </g>
+        <g>
+          <animateMotion path="M543.89 269.78H666.11" dur="108s" begin="-57.24s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-33.74) scale(0.55)" style="--life:27.00s;--age:-4.7s;--brightness:0.9"/>
+        </g>
+        <g>
+          <animateMotion path="M544.55 272.84H665.45" dur="108s" begin="-100.27s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(12.7) scale(0.44)" style="--life:28.19s;--age:-5.16s;--brightness:0.74"/>
+        </g>
+        <g>
+          <animateMotion path="M545.35 275.75H664.65" dur="108s" begin="-36.88s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-19.8) scale(0.49)" style="--life:29.38s;--age:-5.66s;--brightness:0.75"/>
+        </g>
+        <g>
+          <animateMotion path="M546.43 278.94H663.57" dur="108s" begin="-82.75s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(18.95) scale(0.61)" style="--life:30.57s;--age:-17.27s;--brightness:0.86"/>
+        </g>
+        <g>
+          <animateMotion path="M547.62 281.86H662.38" dur="108s" begin="-18.35s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(15.69) scale(0.43)" style="--life:31.00s;--age:-20.93s;--brightness:0.98"/>
+        </g>
+        <g>
+          <animateMotion path="M549.78 286.19H660.22" dur="108s" begin="-61.23s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-32.73) scale(0.56)" style="--life:32.19s;--age:-24.07s;--brightness:0.67"/>
+        </g>
+        <g>
+          <animateMotion path="M551.8 289.55H658.2" dur="108s" begin="-106.6s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(23.43) scale(0.47)" style="--life:33.38s;--age:-22.94s;--brightness:0.84"/>
+        </g>
+        <g>
+          <animateMotion path="M554.58 293.41H655.42" dur="108s" begin="-42.53s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(23.84) scale(0.43)" style="--life:34.57s;--age:-26.8s;--brightness:0.69"/>
+        </g>
+        <g>
+          <animateMotion path="M557.29 296.59H652.71" dur="108s" begin="-85.78s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(-5.08) scale(0.64)" style="--life:35.00s;--age:-27.62s;--brightness:0.69"/>
+        </g>
+        <g>
+          <animateMotion path="M559.31 298.67H650.69" dur="108s" begin="-21.62s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-facula-cluster"
+            transform="rotate(-2.7) scale(0.62)" style="--life:36.19s;--age:-12.18s;--brightness:0.95"/>
+        </g>
+        <g>
+          <animateMotion path="M562.44 301.49H647.56" dur="108s" begin="-65.44s"
+            calcMode="linear" keyPoints="0;0.02;0.07;0.15;0.25;0.37;0.5;0.63;0.75;0.85;0.93;0.98;1;1" keyTimes="0;0.0417;0.0833;0.125;0.1667;0.2083;0.25;0.2917;0.3333;0.375;0.4167;0.4583;0.5;1" repeatCount="indefinite"/>
+          <use class="stellar-region" href="#dynamics-spot-cluster"
+            transform="rotate(-29.05) scale(0.42)" style="--life:37.38s;--age:-31.09s;--brightness:0.67"/>
         </g>
       </g>
     </svg><div class="hero-inner page-hero-grid">

@@ -28,9 +28,55 @@ function techPlanetState(index,time){const planet=techPlanets[index],radius=Numb
 function shortestAngle(from,to){let delta=(to-from+Math.PI)%(Math.PI*2)-Math.PI;if(delta< -Math.PI)delta+=Math.PI*2;return delta}
 function techTransferPoint(route,progress){const angle=route.start.angle+route.delta*progress,radius=route.start.radius+(route.end.radius-route.start.radius)*progress+32*Math.sin(Math.PI*progress);return{x:610+Math.cos(angle)*radius,y:260+Math.sin(angle)*radius}}
 function smoothstep(edge0,edge1,value){const t=Math.max(0,Math.min(1,(value-edge0)/(edge1-edge0)));return t*t*(3-2*t)}
-const techStartSeconds=Number(techScene?.dataset.startSeconds||0);
-function motionSeconds(now){const clock=reduceMotion&&motionPausedAt?motionPausedAt:now;return(clock-motionPausedTotal)/1000+techStartSeconds}
-function drawTechScene(time=performance.now()){techFrame=0;if(!techScene)return;const seconds=motionSeconds(time);techPlanets.forEach((planet,index)=>{const point=techPlanetState(index,seconds);planet.setAttribute("transform",`translate(${point.x} ${point.y})`)});techShips.forEach((ship,index)=>{const from=Number(ship.dataset.from),to=Number(ship.dataset.to),duration=Number(ship.dataset.duration),offset=Number(ship.dataset.offset),trailFade=1.8,gap=2.3,cycle=duration+gap,local=((seconds+offset)%cycle+cycle)%cycle,cycleStart=seconds-local,departure=cycleStart,arrival=departure+duration,start=techPlanetState(from,departure),end=techPlanetState(to,arrival),route={start,end,delta:shortestAngle(start.angle,end.angle)},flying=local<duration,progress=Math.min(local/duration,1),point=techTransferPoint(route,progress),ahead=techTransferPoint(route,Math.min(progress+.012,1)),angle=Math.atan2(ahead.y-point.y,ahead.x-point.x)*180/Math.PI,opacity=flying?1:0;ship.setAttribute("transform",`translate(${point.x} ${point.y}) rotate(${angle})`);ship.style.opacity=String(opacity);const trail=techTrails[index],trailAge=Math.max(0,local-duration),showTrail=flying||trailAge<trailFade;if(showTrail&&trail){const head=flying?progress:1,tail=flying?Math.max(0,head-.28):Math.min(1,.72+.28*trailAge/trailFade),parts=[];for(let step=0;step<=11;step++){const sample=techTransferPoint(route,tail+(head-tail)*step/11);parts.push((step?"L":"M")+sample.x.toFixed(1)+" "+sample.y.toFixed(1))}trail.setAttribute("d",parts.join(""));trail.style.opacity=String(flying?Math.min(1,progress*6):Math.max(0,1-trailAge/trailFade))}else if(trail){trail.setAttribute("d","");trail.style.opacity="0"}});if(!reduceMotion&&document.visibilityState==="visible")techFrame=requestAnimationFrame(drawTechScene)}
+const techClockOrigin=reduceMotion?motionPausedAt:performance.now();
+function motionSeconds(now){
+  const clock=reduceMotion&&motionPausedAt?motionPausedAt:now;
+  return Math.max(0,(clock-motionPausedTotal-techClockOrigin)/1000);
+}
+function drawTechScene(time=performance.now()){
+  techFrame=0;
+  if(!techScene)return;
+  const seconds=motionSeconds(time);
+  techPlanets.forEach((planet,index)=>{
+    const point=techPlanetState(index,seconds);
+    planet.setAttribute("transform",`translate(${point.x} ${point.y})`);
+  });
+  techShips.forEach((ship,index)=>{
+    const trail=techTrails[index],firstDeparture=Number(ship.dataset.launchDelay);
+    if(seconds<firstDeparture){
+      ship.style.opacity="0";
+      if(trail)trail.style.opacity="0";
+      return;
+    }
+    const from=Number(ship.dataset.from),to=Number(ship.dataset.to),duration=Number(ship.dataset.duration);
+    const trailFade=1.8,cycle=duration+2.3;
+    const departure=firstDeparture+Math.floor((seconds-firstDeparture)/cycle)*cycle;
+    const local=seconds-departure,arrival=departure+duration;
+    const start=techPlanetState(from,departure),end=techPlanetState(to,arrival);
+    const route={start,end,delta:shortestAngle(start.angle,end.angle)};
+    const flying=local<duration,progress=Math.min(local/duration,1);
+    const point=techTransferPoint(route,progress),ahead=techTransferPoint(route,Math.min(progress+.012,1));
+    const angle=Math.atan2(ahead.y-point.y,ahead.x-point.x)*180/Math.PI;
+    ship.setAttribute("transform",`translate(${point.x} ${point.y}) rotate(${angle})`);
+    ship.style.opacity=flying?"1":"0";
+    if(!trail)return;
+    const trailAge=Math.max(0,local-duration);
+    if(flying||trailAge<trailFade){
+      const head=flying?progress:1,tail=flying?Math.max(0,head-.28):Math.min(1,.72+.28*trailAge/trailFade);
+      const parts=[];
+      for(let step=0;step<=11;step++){
+        const sample=techTransferPoint(route,tail+(head-tail)*step/11);
+        parts.push((step?"L":"M")+sample.x.toFixed(1)+" "+sample.y.toFixed(1));
+      }
+      trail.setAttribute("d",parts.join(""));
+      trail.style.opacity=String(flying?Math.min(1,progress*6):Math.max(0,1-trailAge/trailFade));
+    }else{
+      trail.setAttribute("d","");
+      trail.style.opacity="0";
+    }
+  });
+  if(!reduceMotion&&document.visibilityState==="visible")techFrame=requestAnimationFrame(drawTechScene);
+}
 function startTechScene(){if(techFrame)cancelAnimationFrame(techFrame);techFrame=0;if(!techScene)return;if(reduceMotion)drawTechScene();else if(document.visibilityState==="visible")techFrame=requestAnimationFrame(drawTechScene)}
 function setSvgPaused(paused){document.querySelectorAll("svg").forEach(svg=>{try{if(paused&&svg.pauseAnimations)svg.pauseAnimations();else if(!paused&&svg.unpauseAnimations)svg.unpauseAnimations()}catch(e){}})}
 function finishRescale(){resizeTimer=0;resizeCanvas();document.documentElement.classList.remove("is-rescaling");setSvgPaused(reduceMotion);startStars();startTechScene();requestAnimationFrame(()=>{if(typeof updateLifePath==="function")updateLifePath()})}
